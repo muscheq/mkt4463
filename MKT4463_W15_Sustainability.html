@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MKT 4463 · Sustainability in Engineering Economy</title><style>:root{
+  --navy:#1f2a5a; --navy2:#2c3d7e; --gold:#b8964a; --gold2:#e7d6aa; --ink:#1a2038; --muted:#5b6280;
+  --bg:#f6f4ee; --card:#ffffff; --line:#dcd7c9; --red:#c2413a; --green:#23865f; --amber:#d99a1e; --teal:#1d7f8c; --sky:#e9eef9;
+  --font:"Segoe UI","Inter","Roboto","Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Code","Consolas","Menlo",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#141a33;font-family:var(--font);color:var(--ink);overflow:hidden}
+.deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:52px 64px 70px;opacity:0;visibility:hidden;
+  transform:translateX(30px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s;overflow:hidden;
+  font-size:27px;line-height:1.38}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.slide.past{transform:translateX(-30px)}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--navy),var(--gold))}
+.slide h1{font-size:60px;line-height:1.08;margin:0 0 12px;color:var(--navy);letter-spacing:-.5px}
+.slide h2{font-size:44px;line-height:1.1;margin:0 0 22px;color:var(--navy);letter-spacing:-.3px}
+.slide h2 .tag{font-size:20px;vertical-align:middle;background:var(--gold2);color:#6b5420;padding:4px 12px;border-radius:30px;margin-left:12px;letter-spacing:.5px;font-weight:600}
+.slide h3{font-size:30px;margin:0 0 10px;color:var(--navy2)}
+.slide p{margin:0 0 14px}
+.slide ul,.slide ol{margin:0 0 12px;padding-left:34px}
+.slide li{margin:0 0 9px}
+.slide li::marker{color:var(--gold)}
+.small{font-size:22px}.xsmall{font-size:20px}.big{font-size:32px}
+.muted{color:var(--muted)}
+b,strong{color:var(--navy)}
+.hl{color:var(--red);font-weight:700}
+.gold{color:#9a7a2f}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.c64{grid-template-columns:1.5fr 1fr}.c46{grid-template-columns:1fr 1.5fr}.c73{grid-template-columns:1.9fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.card h3{font-size:27px;margin-bottom:6px}
+.card.navy{background:var(--navy);color:#fff;border:none}.card.navy b,.card.navy h3{color:var(--gold2)}
+.card.gold{background:#fbf5e6;border-color:var(--gold2)}
+.card.sky{background:var(--sky);border-color:#cdd8f0}
+.pill{display:inline-block;padding:3px 14px;border-radius:30px;background:var(--sky);color:var(--navy);font-weight:600;font-size:21px;margin:0 6px 6px 0}
+.formula{background:#fff;border:2px solid var(--gold2);border-radius:14px;padding:14px 24px;font-size:32px;text-align:center;font-family:"Cambria Math","Cambria","Times New Roman",serif;color:var(--navy)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;font-size:.9em}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+table.t{border-collapse:collapse;width:100%;font-size:21px;background:#fff;border-radius:12px;overflow:hidden}
+table.t th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px;font-weight:600}
+table.t td{padding:7px 12px;border-bottom:1px solid #ece8dc}
+table.t tr:nth-child(even) td{background:#faf8f2}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.t tr.tot td{font-weight:700;background:var(--gold2)!important}
+/* title slide */
+.slide.title{background:radial-gradient(circle at 85% 20%,#2d3f86 0,#1f2a5a 45%,#141a3a 100%);color:#fff}
+.slide.title::before{display:none}
+.slide.title h1{color:#fff;font-size:72px}
+.slide.title .sub{font-size:34px;color:var(--gold2);margin-bottom:30px}
+.slide.title .meta{font-size:24px;opacity:.85}
+.slide.title .logo{position:absolute;left:64px;top:46px;height:84px;background:#fff;border-radius:14px;padding:8px 14px}
+.slide.title .star{position:absolute;right:-80px;bottom:-80px;width:520px;opacity:.12}
+.slide.title .tocmini{position:absolute;right:64px;top:180px;width:420px;font-size:22px;line-height:1.6;border-left:3px solid var(--gold);padding-left:24px;opacity:.95}
+.slide.section{background:linear-gradient(120deg,var(--navy),#2a3a7c);color:#fff}
+.slide.section::before{background:var(--gold)}
+.slide.section h2{color:#fff;font-size:64px;margin-top:180px}
+.slide.section .num{font-size:120px;font-weight:800;color:var(--gold);opacity:.9;position:absolute;right:80px;top:120px}
+.slide.section p{font-size:30px;color:var(--gold2);max-width:900px}
+/* fragments */
+.step{opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s}
+.step.on{opacity:1;transform:none}
+.solution .step{border-left:4px solid var(--gold);padding:6px 0 6px 16px;margin-bottom:8px;background:linear-gradient(90deg,#fbf5e6,transparent 70%)}
+.solution .step .sn{display:inline-block;min-width:92px;font-weight:700;color:var(--gold);font-size:21px;text-transform:uppercase;letter-spacing:1px}
+.answer,.solution .step.answer{background:var(--navy);color:#fff;border-radius:12px;padding:10px 18px;font-weight:600}
+.answer b,.solution .step.answer b{color:var(--gold2)}
+.solution .step.answer{border-left:4px solid var(--gold);padding:10px 18px}
+.problem{background:#fff;border:1px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:14px 20px;font-size:23px;margin-bottom:14px}
+.problem .src{font-size:18px;color:var(--muted);display:block;margin-top:6px}
+/* chrome */
+.bar{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(15,20,42,.92);color:#cfd5ee;font-size:15px;z-index:10;transition:opacity .3s}
+.bar.hide{opacity:0}.bar:hover{opacity:1}
+.bar button{background:#2a3566;color:#fff;border:0;border-radius:8px;height:32px;min-width:38px;padding:0 12px;font-size:15px;cursor:pointer}
+.bar button:hover{background:var(--gold);color:#1a2038}
+.bar .ttl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--gold);z-index:11;transition:width .4s}
+.toc{position:fixed;right:0;top:0;bottom:46px;width:380px;background:#fff;z-index:12;transform:translateX(100%);transition:transform .3s;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+.toc.open{transform:none}
+.toc a{display:block;padding:9px 18px;border-bottom:1px solid #eee;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover,.toc a.cur{background:var(--sky)}
+.toc a span{color:var(--muted);display:inline-block;width:34px}
+.hint{position:fixed;right:16px;top:14px;color:#9aa3c7;font-size:13px;z-index:9;opacity:.8}
+/* widgets */
+.widget{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.ctrl{display:flex;align-items:center;gap:12px;font-size:21px;margin:6px 0}
+.ctrl label{min-width:200px;color:var(--muted)}
+.ctrl input[type=range]{flex:1;accent-color:var(--navy);height:26px}
+.ctrl output{min-width:110px;text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-size:20px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.kpi{display:flex;gap:14px;flex-wrap:wrap}
+.kpi div{flex:1;min-width:150px;background:var(--sky);border-radius:12px;padding:8px 14px;font-size:18px;color:var(--muted)}
+.kpi div b{display:block;font-size:30px;color:var(--navy);font-variant-numeric:tabular-nums}
+svg text{font-family:var(--font)}
+.photo{border-radius:14px;box-shadow:0 8px 24px rgba(20,26,51,.18);background:#fff}
+.caption{font-size:17px;color:var(--muted);margin-top:6px}
+.footer-src{position:absolute;left:64px;bottom:58px;font-size:15px;color:var(--muted)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes floatIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.slide.active .anim-in>*{animation:floatIn .6s both}
+.slide.active .anim-in>*:nth-child(2){animation-delay:.12s}.slide.active .anim-in>*:nth-child(3){animation-delay:.24s}
+.slide.active .anim-in>*:nth-child(4){animation-delay:.36s}.slide.active .anim-in>*:nth-child(5){animation-delay:.48s}
+.slide.active .anim-in>*:nth-child(6){animation-delay:.6s}.slide.active .anim-in>*:nth-child(7){animation-delay:.72s}
+.slide.active .anim-in>*:nth-child(8){animation-delay:.84s}.slide.active .anim-in>*:nth-child(9){animation-delay:.96s}
+.slide.active .anim-in>*:nth-child(10){animation-delay:1.08s}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  .bar,.progress,.toc,.hint{display:none}
+  .deck{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;transform:none;width:1280px;height:720px;page-break-after:always;break-after:page}
+  .step{opacity:1;transform:none}
+  @page{size:1280px 720px;margin:0}
+}
+
+.slide svg{max-width:100%;height:auto}
+.widget .ctrl label{min-width:150px}
+.ctrl output{min-width:92px}
+table.t.compact td{padding:4px 10px}table.t.compact th{padding:6px 10px}
+table.t td.nw{white-space:nowrap}
+table.t.nwt td{white-space:nowrap}
+</style></head>
+<body><div class="progress"></div><div class="hint">← → navigate · A reveal all · M menu · F fullscreen</div>
+<div class="deck">
+<section class="slide title" data-title="Title">
+  <img class="logo" src="data:image/png;base64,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" alt="YTU">
+  <svg class="star" viewBox="-100 -100 200 200"><polygon fill="none" stroke="#e7d6aa" stroke-width="7" points="0.0,-95.0 19.9,-48.0 67.2,-67.2 48.0,-19.9 95.0,0.0 48.0,19.9 67.2,67.2 19.9,48.0 0.0,95.0 -19.9,48.0 -67.2,67.2 -48.0,19.9 -95.0,0.0 -48.0,-19.9 -67.2,-67.2 -19.9,-48.0"/></svg>
+  <div style="margin-top:190px;max-width:700px">
+    <div class="meta" style="letter-spacing:3px;text-transform:uppercase;color:#e7d6aa">MKT 4463 · Engineering Economics · Lecture module</div>
+    <h1>Sustainability in Engineering Economy</h1>
+    <div class="sub">Long-term value, externalities, life-cycle costs and the circular economy</div>
+    <div class="meta">H. Livatyalı</div>
+  </div>
+  <div class="tocmini">1 · Sustainability &amp; the Triple Bottom Line<br>2 · Externalities &amp; carbon pricing<br>3 · Life-cycle costing (LCC)<br>4 · Life-cycle assessment (LCA)<br>5 · The discount-rate dilemma<br>6 · Worked case: industrial motor<br>7 · Circular economy<br>8 · Solved problems for every topic</div>
+</section>
+
+<section class="slide" data-title="Learning objectives">
+  <h2>Learning objectives</h2>
+  <div class="cols anim-in" style="grid-template-columns:1fr 1fr 1fr">
+    <div class="card"><h3>01 · Define</h3>Sustainable development and the Triple Bottom Line (TBL) in engineering.</div>
+    <div class="card"><h3>02 · Quantify externalities</h3>Bring environmental and social costs into benefit–cost analysis.</div>
+    <div class="card"><h3>03 · Apply LCC &amp; LCA</h3>Compare alternatives over their full life cycle.</div>
+    <div class="card"><h3>04 · Evaluate discount rates</h3>See how MARR and social discount rates shape long-term decisions.</div>
+    <div class="card"><h3>05 · Think circular</h3>Value reuse, remanufacturing and recycling as cash flows.</div>
+    <div class="card gold"><h3>Why now?</h3>The boundary now includes environmental and social costs over the whole life cycle.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="What is sustainability?">
+  <h2>What is sustainability in engineering?</h2>
+  <div class="formula" style="font-size:27px;text-align:left">"Meeting the needs of the present without compromising the ability of future generations to meet their own needs." <span class="small muted">— Brundtland Commission, 1987</span></div>
+  <div class="cols" style="margin-top:20px">
+    <div class="card"><h3>Traditional engineering economy</h3><ul class="small"><li>Focus on immediate technical performance</li><li>Optimise for lowest initial capital cost (CAPEX)</li><li>Treat natural resources and waste sinks as free or infinite</li><li>Short-to-medium payback horizons</li></ul></div>
+    <div class="card sky"><h3>Sustainable engineering economy</h3><ul class="small"><li>Optimise whole systems over complete life cycles</li><li>Balance economic, environmental and social constraints</li><li>Price carbon, water, energy and end-of-life liabilities</li><li>Protect long-term resilience and compliance</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="tbl" data-title="Triple Bottom Line (interactive)">
+  <h2>The Triple Bottom Line — 3 Ps <span class="tag">CLICK A CIRCLE</span></h2>
+  <div class="cols c64">
+    <svg id="tb_svg" width="700" height="500"></svg>
+    <div id="tb_info" class="card gold" style="min-height:330px"></div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem T1 · TBL scoring">
+  <h2>Problem T1 · Choosing a plant site with the TBL</h2>
+  <div class="cols c46">
+    <div><div class="problem small">Two sites are compared on a 1–10 scale. Weights: Profit 0.5, Planet 0.3, People 0.2. Site A has the higher NPV but uses river water in a drought area; Site B is in an OSB with treated water and local hiring.<span class="src">Worked example</span></div>
+      <table class="t small"><tr><th>Pillar</th><th class="n">w</th><th class="n">Site A</th><th class="n">Site B</th></tr><tr><td>Profit (NPV, IRR)</td><td class="n">0.5</td><td class="n">9</td><td class="n">7</td></tr><tr><td>Planet</td><td class="n">0.3</td><td class="n">4</td><td class="n">8</td></tr><tr><td>People</td><td class="n">0.2</td><td class="n">5</td><td class="n">8</td></tr></table></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Site A</span> 0.5(9) + 0.3(4) + 0.2(5) = 4.5 + 1.2 + 1.0 = <b>6.7</b></div>
+      <div class="step"><span class="sn">Site B</span> 0.5(7) + 0.3(8) + 0.2(8) = 3.5 + 2.4 + 1.6 = <b>7.5</b></div>
+      <div class="step"><span class="sn">Check</span> Keep the 60/40 planet/people split: A = 9w + 4.4(1 − w), B = 7w + 8(1 − w) → equal at w = 3.6/5.6 = 0.64</div>
+      <div class="step answer">Choose <b>Site B</b> unless profit carries more than 64% of the weight: the higher-NPV site loses once environmental and social performance count.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem T2 · NPV with a hidden liability">
+  <h2>Problem T2 · A high NPV is not enough</h2>
+  <div class="cols">
+    <div class="problem">A plating line has NPV = <b>+$2.0 M</b> at MARR 10%. An environmental audit estimates a <b>30%</b> chance that groundwater remediation costing <b>$8 M</b> will be required in year 5. Is the project still attractive?<span class="src">Worked example (expected value + PW)</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Factor</span> (P/F,10%,5) = 1/1.1<sup>5</sup> = 0.6209</div>
+      <div class="step"><span class="sn">E(liability)</span> 0.30 × 8.0 = $2.4 M in year 5</div>
+      <div class="step"><span class="sn">PW</span> 2.4 × 0.6209 = $1.49 M</div>
+      <div class="step"><span class="sn">Adjusted</span> NPV = 2.00 − 1.49 = <b>+$0.51 M</b> (and −$2.97 M if remediation happens)</div>
+      <div class="step answer">The margin shrinks by 75% and the downside is severe → invest in a closed-loop rinse system or reject.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section" data-title="Part 2 · Externalities"><div class="num">02</div><h2>Externalities &amp; Market Failures</h2><p>Costs the market does not price — until regulation does.</p></section>
+
+<section class="slide" data-title="Externalities">
+  <h2>Externalities and how policy prices them</h2>
+  <div class="cols c46">
+    <div class="small">
+      <p><b>Externality</b>: a cost or benefit of a project that falls on an uninvolved third party and is <b>not</b> reflected in market prices.</p>
+      <p><b style="color:var(--red)">Negative</b>: air pollution, groundwater contamination, GHG emissions, traffic congestion.</p>
+      <p><b style="color:var(--green)">Positive</b>: urban green space, grid stability from private batteries, public R&amp;D spill-overs.</p>
+      <p><b>Why engineers care</b>: policy shifts rapidly turn unpriced externalities into direct operating expenses.</p>
+    </div>
+    <div class="anim-in">
+      <div class="card" style="margin-bottom:10px"><h3>1 · Pigouvian taxes</h3><p class="small" style="margin:0">Direct tax on the harm: carbon tax per t CO₂, effluent fees.</p></div>
+      <div class="card" style="margin-bottom:10px"><h3>2 · Cap-and-trade</h3><p class="small" style="margin:0">Tradable permits under an overall cap (e.g. EU Emissions Trading System).</p></div>
+      <div class="card"><h3>3 · Subsidies &amp; tax credits</h3><p class="small" style="margin:0">Incentives for renewables, heat recovery, efficient retrofits.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="pigou" data-title="Internalising an externality (interactive)">
+  <h2>Internalising an externality <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c64">
+    <svg id="pg_svg" width="720" height="470"></svg>
+    <div>
+      <div class="widget"><div class="ctrl"><label>Carbon tax ($/t)</label><input type="range" id="pg_t" min="0" max="60" value="0"><output id="pg_t_o"></output></div></div>
+      <div class="kpi" style="margin-top:12px"><div>Output<b id="pg_q"></b></div><div>Price<b id="pg_p"></b></div></div>
+      <p class="small" style="margin-top:12px">The market produces where demand meets <b>private</b> cost. Society's optimum is where demand meets <b>social</b> cost (private + external). A Pigouvian tax equal to the external cost shifts supply up to the social curve.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem E1 · Carbon tax flips the choice">
+  <h2>Problem E1 · A carbon tax changes the boiler decision</h2>
+  <div class="cols c46">
+    <div><div class="problem small">Process heat for 15 years, MARR 10%. Compare PW of cost with carbon taxes of $0, $50 and $100/t, and find the breakeven tax.<span class="src">Worked example (Pigouvian tax)</span></div>
+      <table class="t small"><tr><th></th><th class="n">Oil boiler</th><th class="n">Heat pump</th></tr><tr><td>First cost</td><td class="n">$400,000</td><td class="n">$650,000</td></tr><tr><td>Energy / yr</td><td class="n">$120,000</td><td class="n">$95,000</td></tr><tr><td>CO₂ / yr</td><td class="n">900 t</td><td class="n">300 t</td></tr></table></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Factor</span> (P/A,10%,15) = [(1.1)<sup>15</sup> − 1] / [0.1(1.1)<sup>15</sup>] = 7.6061</div>
+      <div class="step"><span class="sn">$0</span> Oil: 400,000 + 120,000(7.6061) = $1,312,730 · HP: 650,000 + 95,000(7.6061) = $1,372,578 → oil</div>
+      <div class="step"><span class="sn">$50</span> Oil: 400,000 + 165,000(7.6061) = $1,655,003 · HP: 650,000 + 110,000(7.6061) = $1,486,669 → heat pump</div>
+      <div class="step"><span class="sn">$100</span> Oil $1,997,277 · HP $1,600,760</div>
+      <div class="step"><span class="sn">Breakeven</span> 250,000 = (25,000 + 600T)(7.6061) → T = <b>$13.1/t</b></div>
+      <div class="step answer">Any carbon price above ≈ $13/t makes the heat pump the cheaper life-cycle choice.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem E2 · Cap-and-trade strategy">
+  <h2>Problem E2 · Buy permits or abate?</h2>
+  <div class="cols">
+    <div class="problem">A plant emits <b>10,000 t CO₂/yr</b> but receives only <b>8,000</b> free allowances. Permits cost <b>€60/t</b>. It can abate the first <b>1,500 t</b> at <b>€45/t</b> (burner upgrade); any further abatement costs <b>€80/t</b>. Find the cheapest compliance strategy.<span class="src">Worked example (cap-and-trade)</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Gap</span> 10,000 − 8,000 = 2,000 t must be covered</div>
+      <div class="step"><span class="sn">Rule</span> Abate while marginal abatement cost &lt; permit price; buy permits for the rest</div>
+      <div class="step"><span class="sn">Option 1</span> Buy all: 2,000 × 60 = €120,000</div>
+      <div class="step"><span class="sn">Option 2</span> Abate all: 1,500 × 45 + 500 × 80 = €107,500</div>
+      <div class="step"><span class="sn">Option 3</span> Abate 1,500 (€67,500) + buy 500 permits (€30,000) = <b>€97,500</b></div>
+      <div class="step answer">Option 3 — the permit price sets the "make or buy" boundary for emission reductions.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section" data-title="Part 3 · Life-cycle costing"><div class="num">03</div><h2>Life-Cycle Costing (LCC)</h2><p>The purchase price is only the tip of the iceberg.</p></section>
+
+<section class="slide" id="lcc" data-title="The iceberg effect (interactive)">
+  <h2>LCC vs initial cost — the iceberg effect <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c46">
+    <div>
+      <div class="formula" style="font-size:20px">LCC = C<sub>init</sub> + Σ<sub>t</sub> <span class="frac"><span>C<sub>O&amp;M,t</sub> + C<sub>energy,t</sub> + C<sub>env,t</sub></span><span>(1 + i)<sup>t</sup></span></span> + <span class="frac"><span>C<sub>disp</sub> − S</span><span>(1 + i)<sup>N</sup></span></span></div>
+      <div class="widget" style="margin-top:10px">
+        <div class="ctrl"><label>Energy price ×</label><input type="range" id="lc_e" min="0.5" max="2" step="0.05" value="1"><output id="lc_e_o"></output></div>
+        <div class="ctrl"><label>Carbon price ($/t)</label><input type="range" id="lc_c" min="0" max="150" step="5" value="50"><output id="lc_c_o"></output></div>
+        <div class="ctrl"><label>Discount rate</label><input type="range" id="lc_i" min="0.02" max="0.15" step="0.005" value="0.08"><output id="lc_i_o"></output></div>
+        <div class="ctrl"><label>Life N (yr)</label><input type="range" id="lc_n" min="5" max="25" value="15"><output id="lc_n_o"></output></div>
+      </div>
+    </div>
+    <svg id="lc_svg" width="640" height="480"></svg>
+  </div>
+</section>
+
+<section class="slide" data-title="Motor case: data">
+  <h2>Worked case: industrial motor selection</h2>
+  <div class="cols c46">
+    <div class="problem small"><b>Scenario</b>: 100-hp (74.6 kW shaft output) motor, <b>6,000 h/yr</b>, <b>N = 10 yr</b>, electricity <b>$0.12/kWh</b>, MARR <b>8%</b>, carbon price <b>$50/t CO₂</b>, grid emission factor <b>0.40 kg CO₂/kWh</b> (the factor implied by the original slide's carbon costs).<br><br>Standard motor: η = 91.0%, $8,000 · Premium motor: η = 95.4%, $10,500</div>
+    <table class="t">
+      <tr><th>Metric</th><th class="n">Standard (91.0%)</th><th class="n">Premium (95.4%)</th></tr>
+      <tr><td>Capital cost (CAPEX)</td><td class="n">$8,000</td><td class="n">$10,500</td></tr>
+      <tr><td>Annual energy cost</td><td class="n">$59,024</td><td class="n">$56,302</td></tr>
+      <tr><td>Annual carbon cost</td><td class="n">$9,837</td><td class="n">$9,384</td></tr>
+      <tr class="tot"><td>PW total cost (10 yr, 8%)</td><td class="n">$470,067</td><td class="n">$451,255</td></tr>
+    </table>
+  </div>
+  <p class="small muted" style="margin-top:14px">Values recalculated exactly from the equations on the next two slides; the original slide showed $59,011 / $470,967 for the standard motor (a ≈ $1,000 arithmetic slip).</p>
+</section>
+
+<section class="slide" data-title="Motor case: step-by-step equations">
+  <h2>Step by step: the full kWh and P/A equations</h2>
+  <div class="cols">
+    <div class="solution small">
+      <div class="step"><span class="sn">1 Input power</span> P<sub>in</sub> = P<sub>out</sub> / η · Std: 74.6 / 0.910 = 81.978 kW · Prem: 74.6 / 0.954 = 78.197 kW</div>
+      <div class="step"><span class="sn">2 Energy</span> E = P<sub>in</sub> × h · Std: 81.978 × 6,000 = 491,868 kWh/yr · Prem: 78.197 × 6,000 = 469,182 kWh/yr</div>
+      <div class="step"><span class="sn">3 Energy $</span> C<sub>E</sub> = E × 0.12 · Std: $59,024/yr · Prem: $56,302/yr</div>
+      <div class="step"><span class="sn">4 CO₂</span> m = E × 0.40 / 1000 · Std: 196.75 t · Prem: 187.67 t → × $50 = $9,837 · $9,384</div>
+    </div>
+    <div class="solution small">
+      <div class="step"><span class="sn">5 P/A</span> (P/A,8%,10) = <span class="frac"><span>(1.08)<sup>10</sup> − 1</span><span>0.08 (1.08)<sup>10</sup></span></span> = <span class="frac"><span>1.15892</span><span>0.17271</span></span> = 6.7101</div>
+      <div class="step"><span class="sn">6 PW Std</span> 8,000 + (59,024 + 9,837)(6.7101) = 8,000 + 68,861(6.7101) = <b>$470,067</b></div>
+      <div class="step"><span class="sn">7 PW Prem</span> 10,500 + (56,302 + 9,384)(6.7101) = 10,500 + 65,686(6.7101) = <b>$451,255</b></div>
+      <div class="step"><span class="sn">8 Compare</span> Annual saving $3,175 (energy $2,722 + carbon $453) · extra CAPEX $2,500 · payback 0.79 yr</div>
+      <div class="step answer">Premium motor saves <b>$18,812</b> in present worth — CAPEX is &lt; 2.5% of the 10-year cost.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="motor" data-title="Motor calculator (interactive)">
+  <h2>Motor selection calculator <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c46">
+    <div class="widget">
+      <div class="ctrl"><label>Operating h/yr</label><input type="range" id="mo_h" min="500" max="8760" step="100" value="6000"><output id="mo_h_o"></output></div>
+      <div class="ctrl"><label>Electricity $/kWh</label><input type="range" id="mo_c" min="0.04" max="0.3" step="0.01" value="0.12"><output id="mo_c_o"></output></div>
+      <div class="ctrl"><label>Carbon $/t</label><input type="range" id="mo_t" min="0" max="150" step="5" value="50"><output id="mo_t_o"></output></div>
+      <div class="ctrl"><label>MARR</label><input type="range" id="mo_i" min="0.02" max="0.25" step="0.005" value="0.08"><output id="mo_i_o"></output></div>
+      <div class="ctrl"><label>Life N (yr)</label><input type="range" id="mo_n" min="1" max="20" value="10"><output id="mo_n_o"></output></div>
+      <div class="kpi"><div>PW standard<b id="mo_a"></b></div><div>PW premium<b id="mo_b"></b></div><div>PW saving<b id="mo_s"></b></div></div>
+    </div>
+    <svg id="mo_svg" width="640" height="480"></svg>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem L1 · LCC of three alternatives">
+  <h2>Problem L1 · Life-cycle cost of three alternatives</h2>
+  <div class="cols c46">
+    <div class="problem xsmall">A plant must replace its control system for 10 years, i = 8%. ($)<br><b>A — new system</b>: design 250,000 and training 45,000 now; development 150,000/yr (yrs 1–4); implementation 35,000/yr (yrs 1–2); maintenance 50,000/yr (yrs 1–10); upgrades 30,000/yr (yrs 1–5).<br><b>B — adapt existing</b>: 10,000 + 45,000 now; 30,000/yr (yrs 1–3); operation 80,000/yr and maintenance 40,000/yr (yrs 1–10).<br><b>C — outsource</b>: 175,000/yr (yrs 1–10).<span class="src">Similar to Blank &amp; Tarquin, Prob. 6.36</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Factors</span> (P/A,8%,n): n=2 → 1.7833 · 3 → 2.5771 · 4 → 3.3121 · 5 → 3.9927 · 10 → 6.7101</div>
+      <div class="step"><span class="sn">A</span> 250,000 + 150,000(3.3121) + 45,000 + 35,000(1.7833) + 50,000(6.7101) + 30,000(3.9927) = <b>$1,309,519</b></div>
+      <div class="step"><span class="sn">B</span> 10,000 + 45,000 + 30,000(2.5771) + 120,000(6.7101) = <b>$937,523</b></div>
+      <div class="step"><span class="sn">C</span> 175,000(6.7101) = <b>$1,174,264</b></div>
+      <div class="step"><span class="sn">AW</span> × (A/P,8%,10) = 0.14903 → A $195,157 · B $139,719 · C $175,001 per year</div>
+      <div class="step answer">Select <b>B</b> — lowest life-cycle cost, although C has zero up-front cost.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section" data-title="Part 4 · Life-cycle assessment"><div class="num">04</div><h2>Life-Cycle Assessment (LCA)</h2><p>Environmental accounting from cradle to grave — and back to cradle.</p></section>
+
+<section class="slide" id="lca" data-title="LCA scope (interactive)">
+  <h2>LCA system boundaries <span class="tag">INTERACTIVE</span></h2>
+  <svg id="la_svg" width="1150" height="300"></svg>
+  <div style="display:flex;gap:10px;margin:4px 0 10px"><button class="btn" onclick="LCA.set(2)">Cradle-to-gate</button><button class="btn" onclick="LCA.set(5)">Cradle-to-grave</button><button class="btn" style="background:#b8964a" onclick="LCA.set(6)">Cradle-to-cradle</button></div>
+  <div class="cols small">
+    <div class="card"><b>ISO 14040 / 14044</b>: 1 Goal &amp; scope → 2 Inventory analysis (LCI) → 3 Impact assessment (LCIA) → 4 Interpretation.</div>
+    <div class="card gold"><b>Shadow pricing</b> turns physical impacts (kg CO₂e, m³ water) into money so LCA results can enter PW, AW and B/C models.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem A1 · Shadow-priced LCA">
+  <h2>Problem A1 · Monetising an LCA with shadow prices</h2>
+  <div class="cols">
+    <div class="problem small">Two package designs have equal production cost. Per unit, LCA gives: <b>A</b> 120 kg CO₂e and 2.0 m³ water; <b>B</b> 80 kg CO₂e and 3.5 m³ water (water drawn in a stressed basin). Shadow prices: <b>$50/t CO₂e</b>, <b>$1.50/m³</b> water. Output is 100,000 units/yr. Which design has the lower external cost?<span class="src">Worked example</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Unit price</span> $50/t = $0.05/kg CO₂e</div>
+      <div class="step"><span class="sn">A</span> 120(0.05) + 2.0(1.50) = 6.00 + 3.00 = $9.00/unit</div>
+      <div class="step"><span class="sn">B</span> 80(0.05) + 3.5(1.50) = 4.00 + 5.25 = $9.25/unit</div>
+      <div class="step"><span class="sn">Annual</span> A $900,000 · B $925,000</div>
+      <div class="step answer">A is better by $25,000/yr — the "low-carbon" design B loses once water is priced. Single-indicator decisions mislead.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem A2 · Boundaries matter">
+  <h2>Problem A2 · Cradle-to-gate vs cradle-to-grave</h2>
+  <div class="cols">
+    <div class="problem small">LCA of a household appliance (kg CO₂e per unit): raw materials 40, manufacturing 25, transport 10, use (10 years) 150, end-of-life 15. Recycling at end of life avoids 30 kg. Find the footprint for each boundary, the share of the use phase, and the carbon cost at $50/t for 200,000 units.<span class="src">Worked example</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Gate</span> 40 + 25 = <b>65 kg</b></div>
+      <div class="step"><span class="sn">Grave</span> 65 + 10 + 150 + 15 = <b>240 kg</b> → use phase = 150/240 = 62.5%</div>
+      <div class="step"><span class="sn">Cradle</span> 240 − 30 = <b>210 kg</b></div>
+      <div class="step"><span class="sn">Cost</span> 200,000 × 0.240 t × $50 = $2.40 M (grave) vs $0.65 M (gate)</div>
+      <div class="step answer">A gate-only study hides 73% of the impact — efficiency in use is the real design lever.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section" data-title="Part 5 · Discount rates"><div class="num">05</div><h2>The Discount-Rate Dilemma</h2><p>Intergenerational equity: how much is the future worth today?</p></section>
+
+<section class="slide" id="disc" data-title="Discount curves (interactive)">
+  <h2>How the discount rate erases the future <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c64">
+    <svg id="dc_svg" width="720" height="470"></svg>
+    <div>
+      <div class="widget"><div class="ctrl"><label>Your rate i</label><input type="range" id="dc_i" min="0.005" max="0.15" step="0.005" value="0.10"><output id="dc_i_o"></output></div>
+        <div class="ctrl"><label>Years t</label><input type="range" id="dc_t" min="1" max="100" value="50"><output id="dc_t_o"></output></div></div>
+      <div class="kpi" style="margin-top:10px"><div>PV of $1,000<b id="dc_pv"></b></div></div>
+      <ul class="xsmall" style="margin-top:10px"><li>Private firms: MARR ≈ 8–12%</li><li>Social discount rate (SDR): 1–3%, or declining (hyperbolic) rates for public &amp; environmental projects</li><li>High rates systematically under-value climate damage, nuclear waste and resource depletion</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem D1 · Future damage today">
+  <h2>Problem D1 · What is a future damage worth today?</h2>
+  <div class="cols">
+    <div class="problem">An environmental clean-up will cost <b>$1,000</b> in <b>50 years</b>. Find its present value at a corporate MARR of 10%, a 3% rate and a social discount rate of 1.5%.<span class="src">From the original slide</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Formula</span> P = F (P/F,i,n) = F / (1 + i)<sup>n</sup></div>
+      <div class="step"><span class="sn">10%</span> 1,000 / 1.10<sup>50</sup> = 1,000 / 117.39 = <b>$8.52</b></div>
+      <div class="step"><span class="sn">3%</span> 1,000 / 1.03<sup>50</sup> = 1,000 / 4.384 = <b>$228.11</b></div>
+      <div class="step"><span class="sn">1.5%</span> 1,000 / 1.015<sup>50</sup> = 1,000 / 2.105 = <b>$475.00</b></div>
+      <div class="step answer">The same damage "weighs" 56× more at 1.5% than at 10%.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem D2 · Long-term climate project">
+  <h2>Problem D2 · Does the rate decide the project?</h2>
+  <div class="cols">
+    <div class="problem">A coastal protection scheme costs <b>$1,000,000</b> now and prevents damages worth <b>$100,000/yr</b> in years <b>21–60</b>. Find the PW at 10%, 3% and 1.5%.<span class="src">Worked example (deferred annuity)</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Formula</span> PW = −1,000,000 + 100,000 (P/A,i,40)(P/F,i,20)</div>
+      <div class="step"><span class="sn">10%</span> 100,000(9.7791)(0.14864) = 145,359 → PW = <b>−$854,641</b></div>
+      <div class="step"><span class="sn">3%</span> 100,000(23.1148)(0.55368) = 1,279,809 → PW = <b>+$279,809</b></div>
+      <div class="step"><span class="sn">1.5%</span> 100,000(29.9158)(0.74247) = 2,221,163 → PW = <b>+$1,221,163</b></div>
+      <div class="step answer">Rejected by a private MARR, accepted at a social rate — the discount rate is an ethical choice, not only a financial one.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem D3 · Decommissioning fund">
+  <h2>Problem D3 · Funding an end-of-life liability</h2>
+  <div class="cols">
+    <div class="problem">A plant must set aside money to cover a <b>$20 M</b> decommissioning cost in <b>40 years</b>. Find the equal annual deposit if the fund earns 6%, and if it earns only 2%.<span class="src">Worked example (sinking fund, A/F)</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Formula</span> A = F (A/F,i,n) = F · i / [(1 + i)<sup>n</sup> − 1]</div>
+      <div class="step"><span class="sn">6%</span> (A/F,6%,40) = 0.06 / (10.2857 − 1) = 0.006462 → A = <b>$129,231/yr</b></div>
+      <div class="step"><span class="sn">2%</span> (A/F,2%,40) = 0.02 / (2.2080 − 1) = 0.016556 → A = <b>$331,115/yr</b></div>
+      <div class="step answer">Low rates make today's generation pay 2.6× more — exactly the price of not shifting the burden to the future.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide section" data-title="Part 6 · Circular economy"><div class="num">06</div><h2>Circular Economy</h2><p>From take–make–dispose to make–use–return.</p></section>
+
+<section class="slide" id="linear" data-title="Linear vs circular (animated)">
+  <h2>Linear vs circular economy <span class="tag">ANIMATION</span></h2>
+  <svg id="ln_svg" width="1150" height="380"></svg>
+  <div class="cols small" style="margin-top:6px">
+    <div class="card"><b>Linear</b>: value is destroyed at end of life; the economy depends on ever more virgin material and landfill.</div>
+    <div class="card gold"><b>Circular</b>: products, parts and materials are kept in use at their highest value; waste is designed out (Ellen MacArthur Foundation).</div>
+  </div>
+</section>
+
+<section class="slide" id="butterfly" data-title="Technical & biological cycles (interactive)">
+  <h2>The two cycles ("butterfly diagram") <span class="tag">CLICK A LOOP</span></h2>
+  <div class="cols c64">
+    <svg id="bf_svg" width="720" height="500"></svg>
+    <div id="bf_info" class="card sky" style="min-height:330px"></div>
+  </div>
+  <p class="footer-src">Redrawn after the Ellen MacArthur Foundation's circular economy systems diagram.</p>
+</section>
+
+<section class="slide" id="rladder" data-title="R-strategies ladder (interactive)">
+  <h2>The R-ladder: which circular strategy first? <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c46">
+    <div id="rl_list" style="display:flex;flex-direction:column;gap:5px"></div>
+    <div>
+      <div id="rl_info" class="card gold" style="min-height:250px"></div>
+      <p class="xsmall muted" style="margin-top:10px">Higher on the ladder = less material and energy, more value retained. After Potting et al. (2017).</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Circular processes on the shop floor">
+  <h2>Circular strategies on the shop floor</h2>
+  <div class="cols c46">
+    <div class="anim-in small">
+      <div class="card" style="margin-bottom:10px"><b>Recycle by remelting</b> — recycled aluminium needs about <b>95% less energy</b> than primary aluminium.</div>
+      <div class="card" style="margin-bottom:10px"><b>Remanufacture</b> — disassemble, clean, restore worn surfaces (e.g. by directed energy deposition), test to as-new specification.</div>
+      <div class="card"><b>Design for disassembly</b> — standard fasteners, material labels and modular parts make the inner loops cheap.</div>
+    </div>
+    <div style="display:flex;gap:12px;justify-content:center"><img class="photo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAA0JCgsKCA0LCwsPDg0QFCEVFBISFCgdHhghMCoyMS8qLi00O0tANDhHOS0uQllCR05QVFVUMz9dY1xSYktTVFH/2wBDAQ4PDxQRFCcVFSdRNi42UVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVH/wAARCAJSAecDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD06iiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooJAGScVRm1jTYch7yLI/hDZP5UAXqKyG8TaSpwbgn6IT/AEpv/CUaR/z8N/37b/CgDZorLi8RaTKRi8Rc/wB/K/zq9BdW9x/qZ45Mf3WBoAmoqG4u7e1TfPOka+rNismbxRYB/LtUmu5PSJOPzPFAG5RVTTbuS8t/Mmt2t3z/AKtjkgVboAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKrX9/bafB511KEXoO5J9AO9YL6hq2rHFsh0+1P/LRxmRvoO1AGzqOrWOmx7rq4VCeFUcsT6AVlyatqt7kWFmLeM9Jbgc/980Wek2tpJ52DLcH700h3Mfxq/QBltpMl0Q2o389z/sBtiD6YwatxadYwgeXaQgjvsBP51ZzRQA0RRqMCNAP90UeWn9xfyFOooAhe0tZARJbQvn+8gNU5tA02XJFv5T9mhcpj8jWlRQBzeh6TZvJeC6RrmaCcx7pnLcYBHB4710UcaRLtjRUX0UYFZdp+58R3sPQSxpKPc8g/wAhWtQA6NzG24VfjkEi5FZ1PikMb5oA0KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA5yELqV9LfTDfGjFIFPQAdT9a0MVQ0v9x51i/EkLk/VScg1oUAJijFFFABiiiigAooooAKKKKAMm9Hk+ILCYfdkV42P5Y/rWtWV4g+SC2uP+eM6sT7d61evNABTkG5wPem1LbDMwzQBeooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACo5LiCM4kmjQ+jMBXPSS3OsXFwPtLwWkUhiCRjDPjuT6UJomnqOYS57l3JJoA3xd2zHAuIifZxUiyRucK6sfY5rnTounEY+zgfRiKadB00/wDLFx9JGH9aAOmormBoVkpzE08Z9RKx/nTjY6lCuLXWJfYTKGA/KgDpaZJNFHjzJFTPTccVxN2PFKD55I7lB3jbYfyrGnvZAQL1biJhx++Bx+dAHaa1LZOVuIbyOO8jHykchh6HFU9L8Q2d85glP2e5Xgo/G73B7iuYEyeWZA4KKMlh0Aqt5kd6MR2U8+OhSP8AkaAPR+2aK4jS4vE0U0YtkZLfcNy3Lg4Xviu3oAKKKKACiiigAoozVK81Wys/lkmDSHpGnzMfwoATWoftGj3MfcpkYqawnFzYW8+c+ZGrfmKoLBq+tHZs/s+yPBLcyuPp2q5B4S0yGNI/3zIgwAZDQBaZ0X7zKv1NJDdW4mUefHknH3xTB4Y0gf8ALux+sjH+tTQ6DpkEiyR2ihl5ByTigDSooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKhuLqC2QtPKsYAzyaAJqK5258V2yHEETyHPOeBVZ/Fdw3+rswvHUtQB1dFccPFl4u3dbIcdSD1qaLxpD5gE9qyL3IOcUAdXRWVYeIdNvztinCuTgK/BNatABRRRQAUUU15Y04eRV+pxQA6iqU2r6fDw91GDjOAc1nS+KbNR+7SRj7jFAG9RXKyeKpWUiO2VTjgk5xVGfX9RlYETeWMY+QYpAdxmqk2pWUIJe5j46gHJrhZr25nwZZ3bHT5qrsyg5YgE9zQB2tx4k0+Jfkcyt6KKpT+K1x+4tyfXea5gBm5COR1ztOPzqtDcTXRZbKznnIOMquB+ZpgWZpblp5pLe7ktllcuUU5AJqSHxHqGmALeGO6gHRidrgf1qxbeHdRugGvJ1tU/wCecXLfn2rZs/D+m2hDJAJJB/HJ8xNAFrTr2LUbKO6hDBHHAYVaxSKoUYVQo9AMUtABijFFFABTJYo5kKSxq6nqGGafRQBhX3he0mjkFnJJZtIMMEOVI916UkF5faPEkOpW4lhUYFzAv8xW9R1GCMg9qAIbW6gvIRNbSrKh/iU5qbFc3Y6RZX99qMzxkKs5jUIxUcfSr40C1A+WWdfpIaANWo5riCAZmmSMf7TYrGufC9tcgCS+vePSUiq0fguzibMV5dZJ/jfdQBqSa7pyttjuBO/92Ebz+lIL/UbkgWWlSFT/AMtJztH5dam8JI32W4LkOEmKI5UA4HBroKAOcGiapet/xMNQ8mLvFajGf+Bda1LDRtP08Zt7dQ/eRvmY/iav0UAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUVBfTm2sppgMlFJAoAx/EPiBNPQw27Bpzx/u1yYe71GXzJyzn17VRMkl7fNI2WZjit1SLSJY1GSBzQAkFkqjDirq2kO3lgKqrdjHK08XMZ65FACy2UeMAgisu405iSEU1qieInhqd5if3hQBzb6Re53RKAfUNg1q6Zr+q6RN5epI8sLdGznFaNNkRZEKMAQeOaANGXxVCARFbsxxwxPFZ8nie9kUBVjj9SKwraKSSea1gjZ2ifYB1JrWt/D+pzKSYVhI/56Hr+VIZFLrGoyhg9ycH+6MVUlmkkO6SV2P+0a3o/CUjKPNvdpwMhU71oxeGNNjwWErnGDufg0COKLL61JFFNOCYIJZQDyUXOK7+HStPgOYrSJT67atKiJ91Qv0GKYHCR6FqsqhltcA/3nANaFv4UuWI+03UaoeoRTkV1tFAGFB4VsY/9a8k3+8cfyq5baHpttnZbKc9d/zfzrRooArXVsr2E0EahQ0ZUAD2rE0CRZNIhUKA0YMbD0IODXSVy8iNpPiORDxaX/zIeyyDqPx60AatFFFABRRRQAUUUUAFFFFABTXcIhcnAUZNOrP16Uw6JduDhjGVX6npQBD4ZDf2OkrfemYyH8TWtVfT4vJsIIv7sYB/KrFABUF9P9msZ5v7iE/pU9Y/iyXyvD1yoOGkGwH3JoE9EcdY3WoW8CmHUJoyxLsByMnrWguva8nTUt/+/GP6VQRQqAD0p1Z3Z5rrTvua0Xi3Xohh1tJh7hgauQeOLteLjSt/vFKB/Oudop8w1iZo6+Lx1p54uLW5hPsu7+VXoPFmiTH/AI/Fi9pRtrgqayK33lU/UUcxosU+qPTo9W06XHl3sLZ5GGq0ssbDKyKR7EV5IbaA9YxQsCJ/q2kj/wBxyKfMWsUuqPXdw/vD86Nw9RXkoM4GBe3QHoJTRuuP+f67/wC/po5h/Wo9j1rcPUfnQGB6EH6GvJc3H/P9d/8Af011ngWPBunaWR2yB87ZxTuXCvGbsjr6KKKZuFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFVtSiM+nTxgElkOAPWrNBoA8u0mHZqjo4I25IB71qzwuWLjnPaq3iqA6Fqy3TFjb3LllkA/1bcfKfarVleR3UYZHBPfBoAgKOOqmm1pmo3iR+o5oAoUVLLC0Z45HrUQBJwBk0AWLaUhtjdDVvrVKK3djk5UVNJdwxMsO8PM52oinkmgC54VsHj1W+u2JKs3HpzXV1T0q2a2slWRdsjcsM5wau0AFFFFABRRRQAUUUUAFFFFABVXUrCHUbRrebIB5Vh1U9iKtUUAcuzaro64vY2vrUf8t4ly6j/aX+tX7S7t7yES20yyr7Hp9a2ayL7w/a3ExuLdmtLk8+ZF3+o70ASUVmu+raacXdsLuAf8toPvD6qf6VPbanZXR2xTAP3R/lYfgaALdFA56c0UAFFGaKACsjxFmS3trYHmadB9QDk1r9OtYt7NHc+ItOt0kVhFulYA59qANrAHA6CiiigArmfG0mbazt+MvMH/AAFdNXHeLJPM1q2h/wCeURf86TM6rtBmVRRSVmeUQ3MzRBdmNxPcZpYrhWTLHafenSRLIQWzkdMGoltwJQcYRRgD1oAm81dzKTjaMnPpS+YmQNwyenNQyws827+EgZHriopopG3OBgcfLjPFAy7RVM3DpuUAfKcZNOjvNw+ZOgycUBYtUlHUZooJFrc8JXgttU8puFmGPxrCpyOyOHU4YHINNFwlyyTPWBRWXoGpDUdPR2I81flce/rWpWh60ZKSugooooGFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAVtQsbfUbOS1uY1eORcEEdPevItV0DWvC160lury2ufldBkY9xXs1IVDKVIyDwRQB5Dp/jJSFW7iH+8vX8q1U8TaYwB8xh9RWzrPw80m/3yWoNrMxJyv3SfpXL3Hw21mLd9nuIZcfd5xmgDQfxHpwU4Zn9gOtPs9ShvCxthgjrWNB8PvEbTIsghjQn5n8wHH4Vs23gTU9NlS6jvIpShyyKCuR3oAlvUuLuxdLRn+0fwhf4vatHwb4Yk0//AImOpfNeOPljPPlj/Go7FSl0AR0cV2XAAzQAtLVGbWNMt7hbea+gSVjgIXGc1dBBAIIIPcUALRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABVO80qwvf+Pi1Rz69D+Yq5RQBhN4aiQZttQvIT2AkBX8iKjOla7GMRarA4HaS35/PNdDRQBzn9n+If8An8tP+/J/xpRpmvSAh9Ttox/s2+T+ea6KigDAHhkTc32pXc47oGCofwA/rT5vCmlOEMCSWsiDCyQuQw/E5rcooA5s6Vrtnk2uoR3Sdo7hMN/30P8ACo21S8tf+QhpU0QHWSL51rqKKAOftdX0+6IEVym7+6xwf1rj/EEkp1+8uPIkeCPERkQZUY5r0K90fTr7JubSJ3/v7RuH49adp2l2mmwPDaxlVdtzbmLEn3JoJnFSVmeXRzRyj5HB9u9Pr0DUvC2j6iS8lqscv/PSL5D+lc9e+Cr6AlrC9Wdf+ecwwfwNS0cU8NJfCYFFOvLe/wBOJF/YzRAfxqpZPzFRRTRTLujdWHsamxzuEo7ofRRRSJGhEAI2jB5NJ5SdlAp9FAgooooAKKKKANnwteNbauiZOyb5SPftXoNcF4U097rUVuCMRwnOfU13taRPRw1+TUKKKKZ0hRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRUU9zBbqWmlSMDuzYoAlornrrxfpsWVtfMvHHTylyPzrLuPEGt3fEEMFlGe7fO/wDQVnKrCO7KUW9js5JEjUtI6oo6ljgVj33ifSbUtH9o898fdhG7P4jiuTks5bl999eXF0fRnwPyGKR57CwTloovyrnliltFXL9m+pp+aXD3EKlGf5lD9vrVGdb+8Ym91GV1/uR/KtLqN+lhpD3e3dgfKvTOa46fXtTvjtt2Eef4Ylyaqq5u3K7FQhe51D2+l2sTCURIp67jyar2XiibSJlWxaW8sgfnRxwg9VY/yrL06wvpYt01ipmz/rJ2J/8AHa1V0dpRturlmTvFGAq1zxn7N73G4Jo9Jtr23uQvlzRlyobYGBIz7VYrzKe1sLRFkWY2sifdlWT5h+fWtTw14vnn1GLTLsfaA52x3SrtyfcV106ymZSg0dzRQKK3ICiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooARlVhhlBHoRWPqHhfR9QcyS2oSQ/xx/K1bNFArXOIu/A88YJ0/UC3pHOM/rWHdaZrGnk/a9PdkH/LWD5l/wAa9TopWRlKjCXQ8gFxETtLbG/uuNp/WpRyMjmvTbrSdPvAftFpE5Pfbg/nWFd+BtPky1nPPat2CtlfxBpNGEsL/KzkKSti58I61bZ8mSC7X/vg1k3EF7aHF3YzQ4/i25X86VjGVCceg2j6VGk8T/dcfjxU8A3zRgc5YDj60jKzWjPRPD9oLTSoVA+ZhuJ+tadMhTy4kQdFGKfVo9aKtFIKKKKZQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQBW1GRo9OuZEOGWJiD74rymOOdPLvNUEl/HIofzHYuY8j09K9V1T/AJBd3/1yb+VcLYAHTrYEceUv8q5cTNwSsaU0mRHUtOiiVhPGARwqcn8hVZ9XmdC1vaMqf89JzsH681QlQxafdyWyokxuSitjplsVNZQ2olEOpo/2kdGkbKt9K4+Rbm2xmajf6xcziG2lMiEcm3BwD9aIPDN9c4kuGWInkljuauolu7GzGC8aey8/oKqtqs8522Vk7D+/L8oqlVlb3VYtBHocRgWK7uJrpV7SNx+VWTJp+mR4zDAMdBgE1VNtf3A/0i82L3SIY/WpINMtIDuWIM/95+TWcp3+Jgo9hh1lpuLG0lm/2mG1f1ppi1S5B8+5WBD/AAxDn860AAowBgUtZ89tkUodzPh0i0jbe6Gd/wC9Kdx/Wrlqqrr2mBQABL2qSiyAPiPTQem5j+laUZOVRXJmkos9BFFFFewcQUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABSEA8EZpaKAM690HSr9i1zYwu5/j2jd+dZI8FWMN1HPa3FxDsYHbu3A/nXT0UrEuKe6AUUUUygooooAKKKKACiiigAooooAKKKKACiiigAoorj/F/jBNL3WNiyveEYYn+D/69aUqU6suWC1E2krs6PWJY49Kui7qo8pup9q4jT/8AkH23/XJf5Vw2o6hdX7s15dTzuecMxOPwrudO/wCQda/9cl/lXNmmGlh1FSerNaE1K9jGk/48Ln/r9/8AagrZvoIpbWUSIGwpI9jisaT/AI8Ln/r9/wDagrduv+PWX/cP8q8ye69f8joM7SrWBLGCURKZGQEsRkk1fxiq2mf8gy2/65irNZTbcmax2CiiioGLRRRQAUth/wAjHp31b+VJVZNRs7LXrCW4nVEQtuOc449q3w6/eIip8LPSqKhtLqC8gWe2lSWNujKc1NXsnAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAhOOa8N17Zca5eylQd0rYP417jJ9xvoa8L1EEahcA9fMb+de3k0IynJyXQ567aSsGlafDcRXzksrxKCrDqODkV2dh/x4W3/XJf5VxdjfLYrdLIhKzpgMOxAP+NdpYf8AIPtv+uS/yFeFnVNwrO6tqzrw7vExZP8Ajwuf+v3/ANqCt26/49Zf9w/yrCk/48Ln/r9/9qCt26/49Zf9w/yryZ9PX/I6ippn/IMtv+uYqzVOxlji0u2aR1QeWOSaik1m1U7YQ8zeiDj86hwlKTsi7pLU0aRiFGWIA9zisdr7UZ/uRx26+rctULWhlO65nkmPoTgflW0cJN76GbrRWxpT6tZQnaZC7/3YxuNVX1K8mP8Ao9sI1/vSn+lNjhihGERVHsKjmvraEfPKCfReTXVDCwW+pi60mDxXM/8Ax83bkf3U4FLHaQR5KxjJ6k8ms+bW1HEUY+rn+gqjJf3U4+82CeR90f413UsNKWlOJjKp3ZvQ3r6RKZ7G8Fs/UpnKN9RXc+EPFH/CQRyxSweVcQAF8HIYHuK8hKux5fH+6OfzqxY3d1plwLiyneKUHOc8N7GvSjlOIceZ6GPto3se90VieFNeTXtLWYgLcJ8sqeh9fpW3XltOLszVO4UUUUhhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABXiGvoI9dvVHTzm/nXt9eL+LAF8SXgzj5zXtZK7Vpen6nPXXuoxpf9W30rvdO/wCQda/9cl/kK4KTmNvpXe6d/wAg61/65J/IVz8Uf8u/n+htgupjSf8AHhc/9fv/ALUFaGuvcCyWO2cJJK4jyfQg1nyf8g+5/wCv3/2oK0dZOI7Y9P36/wAjXzK+Nev+R2ydkc/Dbw27rDeRusq8KZGyp+natFVSNflCovtwK05reG5jMcyB0PY1wuol4tRmt97iBHKrk54r16VN1JcsTjlK2rN641O0gO0ybm/urVCbXGJKwR4+oyfyrNWCMDpnv7VKAB04r26OTTetSVjCVddAkubu5P7x2x6E8flUflZ+85I9BxUtFepSyzD09bXfmYyqyY1FVPuqBTqKK71FRVkZN3CiiiqAv6FrM2g6ql7GWMR+WaMfxL/jXtFhewahZx3Vs4eKQZBFeDmtjw54kvPDs/yAy2bnMkRPT3FfP5ngHJ+2p/M6qVTTlZ7RRWboWt2eu2X2qyYlAdrBhgqfStKvnDpCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACsq+8OaPqErzXVjHJK/V+9atFNNrYDgNf+H1olpPc6dcyQFELeW/zKcfyqPT/APkH2v8A1yX+Qr0CaJZ4XicZR1Kn6GuMu/D2o6UC1gTeWo6RN99R7HvXPi/aVopXvYulaLOYk/48Ln/r9/8Aagravoo5rOVJFDLtJwfXFYLSu1lMptp1zdhmLIQEBcda6G6/49Zv9w/yrz6kWmvX/I6E7o5ZNQuNK+yqWNxDLEJCrdV+hrJuZEu7m4lCkLI5IB61d1QfLp59bYD9apV9vkuGhKkq7euqf3nmYmTjLlIYT1Rj8y/rUuKjmU58xfvL+tPRg6hgc17lOTi/Zvp+RzS11QtLRSEgDJra5ItFQtcRg4B3H2qNppG6DbWXtov4dfQtQZZJwMmomuI14B3H0FVyufvsWNOAwOKpRqy8vxZSgkOaaRugC0zbnliSaWlqlh4fa19S1ZbHqHwnwNEvcf8APz/7KK7quF+E/wDyBL3/AK+f/ZRXdV8NitK0rdzqjsFFFFc4wooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAz9a0warpctn5nlFyrBwM4III/lXE6lHqOlxSx6hbFoipAuIhuU8dx1FejU10V1KuoZT2IzWc6UZ7lKTWx4ndxSXtlZzWsU0vkw4fbGcAfWs4HIzXvaQxRoUSJFQ/wgACvJ/Fnh+bT9alFpA7W0vzptGdvqK9/JsSqX7iT03RzYiPN7xzlRNEQS0RwfT1qZ1ZG2upUjsaSvo6kIzRyJ2KpmkYfLhaYVLcsxb60L0/Gt/wAP+FL/AF0eZDiO3BwZG/oKxSpQpKpWf3/5HQlrZGCBgcCivUrT4a6eij7TdzSt/sYWrkfw90NMZE7fV/8A61czznCx0V/uL9mzyGnKpZgqgknoBXssXgjQI8ZtN+Dn5jWjZaDpVgxa1sYo2PfGf51lLPaSXuxYeyZ5LpfhHWNTw0dsYo/78vy/p1rtdJ+HNjBh7+U3D/3RwtduBgcUteTXzbEVdE+VeRagkQWdnb2MIhtYUijHZRip6KK8xtt3ZoFFFFIAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACkIBpaKAMPXfDOn6vC5aJY7jHyyKMHPv615PqWnXGm30lpcIQ6nA46j1r3Sq81lazzJNNAjyJ91mGSK9LCZjPD3i9UZTpKWp5N4W8F3mqus12j29qDnJGC30r1mys4LG1S3t4wkaDAAqcDAwOlLXPiMXUxFlLZbItRSCiiiuUoKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooqpc6pp1ocXN/bQn0eVVP6mgC3RWSfE+gg4OsWf/AH9FTwa3pNwQIdTtJCegWZc/zoAv0UAgjIIIPcUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFc54i8VxaVcpp1lbtf6pJ9y3j/h92PatPX79tL0O8vUXdJFGSg9WPA/Uiuc8B6Qlreatd3DGa+FwYXkc5PABJ/En9KAJI/DuuawPM8QaxJFG3P2OyOxR7Fu9aNr4N8O2oBXS4ZG7vNlyfzreooAoDRNIVcDTLQD/riv+FVbnwp4fuhiXSLX6qm0/mMVs0UAcnL4Olsf3vh7V7qwkHIikYyRN7EGmWPiy60/UU0rxRbLaTvxFdJ/qpf8P89K6+uf8cadb6j4WvBOq7oUMsbHqrD/AB6UAdB1orm/BVzObCbTrl2eSzKBWY8mN1DJn3AOPwrpKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKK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QAUUVU1PUbXSrJ7u7k2RrwAOSx7KB3J9KAHajf2umWT3d5KI4k7nqT2AHcn0rF0+wutZvI9W1iMxxRndaWLdI/R39X9u1Lp+nXWq3sesa1Hs2c2lkeRB/tN6v/KuioAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAqvd2NnfJsu7WGdfSRA386sUUAYDeE7KJt+m3N5pr/9O8x2/wDfJyKTyfFNiP3d1Z6mg7TIYXP4jI/SugooA58eJZLbjVdHvbP1dU86P/vpf8K0bDWtL1H/AI87+CZv7ofDfkeav1nX2haTqBzdWEEj/wB/btb/AL6HNAGjRXPjw3cWhB0rW722A6RSkTR/k3I/A0fafFFjjzrG01KMdWt5PKf/AL5bg/nQB0FFYC+LdPiYJqMV1pzntdQlV/76GRWza3dteR+Za3EUyesbhh+lAE1FFFABRRRQAVgeNv8AkXm/67w/+jFrfrA8bf8AIvN/13h/9GLQBv0UVT1XU7bSbM3N0xxnaiKMtIx6Ko7mgA1TU7XSbJrq6fCg4VQMs7HoqjuTWXpmmXWoXqazrabZV5tbPOVth6n1c+val0vS7m8vV1nWlH2kf8e1t1W2X+r+prfoAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAEdFkUq6hlPUEZFY114V0a4cyLafZpuvm2zGJh/3zW1RQBz/wDZGuWQ/wCJfrrTKOkd9GJP/Hhg0f2vrlnxqGhNMo6y2EgkB/4CcGugooAxbXxVotzKITdi3n/55XKmJv8Ax6tlGV1DIwZTyCDkGorqztbyMx3VvFOh/hkQMP1rGbwnp8bF9PmutNc97WYqv/fJyP0oA36wPG3/ACLzf9d4f/Ri0ht/FFl/qL2z1GMfw3EZif8A76Xj8xWT4n1TUrjRmtJ/D97HcGWNl8rEqMQwONw6dPSgDqNX1W20mzNxcFmJO2OJBl5G7Ko7ms/StKubi8Gsa0Fa8x+4gHKWynsPVvU0ukaTcSXY1fWdr35B8qIcpbKf4V9T6mt2gAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD//2Q==" style="max-width:48%;max-height:480px;object-fit:contain" alt="Casting ladle pouring metal into a mould, and an end mill machining a block"><img class="photo" src="data:image/jpeg;base64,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" style="max-width:48%;max-height:480px;object-fit:contain" alt="Directed energy deposition nozzle building metal on a part"></div>
+  </div>
+  <p class="footer-src">Original images from the course's sustainable-manufacturing source (Livatyalı, OPSCon 2024): casting &amp; machining; DED nozzle.</p>
+</section>
+
+<section class="slide" data-title="Circular business models">
+  <h2>Circular business models</h2>
+  <div class="cols3 anim-in" style="gap:14px">
+    <div class="card"><h3>🔁 Product-as-a-service</h3><p class="small">Customer pays for use (light, compressed air, km); the maker keeps ownership and is rewarded for durability.</p></div>
+    <div class="card"><h3>🛠 Product life extension</h3><p class="small">Repair, upgrade, remanufacture and resell — value is recaptured several times.</p></div>
+    <div class="card"><h3>🤝 Sharing platforms</h3><p class="small">Raise utilisation of idle assets (tools, vehicles, machines).</p></div>
+    <div class="card"><h3>♻️ Resource recovery</h3><p class="small">Turn waste and by-products into feedstock (industrial symbiosis in OSBs).</p></div>
+    <div class="card"><h3>🌱 Circular supplies</h3><p class="small">Renewable, recycled or bio-based inputs replace virgin materials.</p></div>
+    <div class="card gold"><h3>💰 Engineering-economy lens</h3><p class="small">New cash flows: core buy-back, residual value, take-back costs, service revenue → evaluate with PW, AW, B/C.</p></div>
+  </div>
+</section>
+
+<section class="slide" id="loop" data-title="Material loop calculator (interactive)">
+  <h2>Closing the material loop <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c46">
+    <div class="widget">
+      <div class="ctrl"><label>Production (t/yr)</label><input type="range" id="lp_m" min="10" max="1000" step="10" value="100"><output id="lp_m_o"></output></div>
+      <div class="ctrl"><label>Recycled content</label><input type="range" id="lp_r" min="0" max="1" step="0.05" value="0.3"><output id="lp_r_o"></output></div>
+      <div class="ctrl"><label>Primary kWh/t</label><input type="range" id="lp_e" min="5000" max="20000" step="500" value="15000"><output id="lp_e_o"></output></div>
+      <div class="ctrl"><label>Energy saving of recycling</label><input type="range" id="lp_s" min="0.5" max="0.95" step="0.05" value="0.95"><output id="lp_s_o"></output></div>
+      <div class="kpi"><div>Energy MWh/yr<b id="lp_E"></b></div><div>CO₂ t/yr (0.4 kg/kWh)<b id="lp_C"></b></div><div>Virgin metal t/yr<b id="lp_V"></b></div></div>
+    </div>
+    <svg id="lp_svg" width="640" height="470"></svg>
+  </div>
+</section>
+
+<section class="slide" data-title="Policy context">
+  <h2>Policy context</h2>
+  <div class="cols">
+    <div class="card"><h3>European Union</h3><ul class="small"><li><b>Circular Economy Action Plan</b> (2020) under the European Green Deal</li><li><b>Ecodesign for Sustainable Products Regulation</b> (2024): durability, repairability, recycled content, Digital Product Passport</li><li><b>EU ETS</b> and the Carbon Border Adjustment Mechanism put a price on embedded carbon</li></ul></div>
+    <div class="card sky"><h3>Türkiye</h3><ul class="small"><li><b>Zero Waste (Sıfır Atık)</b> initiative — separate collection and recovery</li><li><b>Green Deal Action Plan</b> (2021) — response to the EU Green Deal, circular economy and green finance</li><li>Exporters to the EU feel the cost of embedded carbon directly</li></ul></div>
+  </div>
+  <p class="small muted" style="margin-top:12px">For engineers: regulation turns externalities and end-of-life obligations into cash flows — include them now.</p>
+</section>
+
+<section class="slide" data-title="Problem C1 · Remanufacture or make new?">
+  <h2>Problem C1 · Remanufacture or make new?</h2>
+  <div class="cols">
+    <div class="problem small">A pump maker sells <b>5,000</b> units/yr. A new unit costs <b>$800</b> and <b>300 kWh</b> to make. A remanufactured unit costs <b>$480</b> (core buy-back $60 + process $420) and <b>45 kWh</b>, with the same warranty. Grid factor 0.40 kg CO₂/kWh; carbon $50/t. Find the annual savings if all units are remanufactured.<span class="src">Worked example</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Cost</span> (800 − 480) × 5,000 = <b>$1,600,000/yr</b></div>
+      <div class="step"><span class="sn">Energy</span> (300 − 45) × 5,000 = 1,275,000 kWh/yr</div>
+      <div class="step"><span class="sn">CO₂</span> 1,275,000 × 0.40 / 1,000 = 510 t/yr → × $50 = $25,500/yr</div>
+      <div class="step"><span class="sn">Share</span> Energy saved 85%, cost saved 40%</div>
+      <div class="step answer">Remanufacturing wins on all three bottom lines — if enough cores come back (take-back logistics is the real constraint).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem C2 · Buy or product-as-a-service?">
+  <h2>Problem C2 · Buy the compressor or buy "air as a service"?</h2>
+  <div class="cols">
+    <div class="problem small">A factory can <b>buy</b> a compressor for <b>$50,000</b> with maintenance <b>$2,000/yr</b>, or sign a <b>10-year service contract</b> at <b>$9,000/yr</b> (maintenance, energy monitoring and end-of-life take-back included). MARR 8%. Compare PW of cost.<span class="src">Worked example (circular business model)</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Factor</span> (P/A,8%,10) = 6.7101</div>
+      <div class="step"><span class="sn">Buy</span> 50,000 + 2,000(6.7101) = <b>$63,420</b></div>
+      <div class="step"><span class="sn">Service</span> 9,000(6.7101) = <b>$60,391</b></div>
+      <div class="step"><span class="sn">Breakeven</span> Service fee = 63,420 / 6.7101 = $9,451/yr</div>
+      <div class="step answer">Service is $3,029 cheaper in PW — and the supplier, who keeps ownership, now profits from durability and remanufacturing.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem C3 · Recycled content">
+  <h2>Problem C3 · Raising recycled aluminium content</h2>
+  <div class="cols">
+    <div class="problem small">A plant casts <b>100 t/yr</b> of aluminium parts. It raises recycled content from <b>30%</b> to <b>70%</b>. Primary aluminium needs <b>15,000 kWh/t</b> (assumed); recycled needs 95% less. Electricity $0.12/kWh, 0.40 kg CO₂/kWh, carbon $50/t. Find the annual savings.<span class="src">Worked example (95% figure from the source)</span></div>
+    <div class="solution small">
+      <div class="step"><span class="sn">Shift</span> 0.40 × 100 = 40 t moves from primary to recycled</div>
+      <div class="step"><span class="sn">Per t</span> 15,000 − 0.05(15,000) = 14,250 kWh saved</div>
+      <div class="step"><span class="sn">Energy</span> 40 × 14,250 = 570,000 kWh/yr → × $0.12 = $68,400</div>
+      <div class="step"><span class="sn">CO₂</span> 570,000 × 0.40 = 228 t → × $50 = $11,400</div>
+      <div class="step answer">Total ≈ <b>$79,800/yr</b> of avoided energy and carbon cost — a material decision worth more than many machine upgrades.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Summary">
+  <h2>Summary &amp; key takeaways</h2>
+  <div class="cols3 anim-in" style="gap:14px">
+    <div class="card"><h3>1 · Expand boundaries</h3><p class="small">Cradle-to-gate → cradle-to-grave → cradle-to-cradle.</p></div>
+    <div class="card"><h3>2 · Price the unpriced</h3><p class="small">Carbon, water, compliance and end-of-life — before they become sudden liabilities.</p></div>
+    <div class="card"><h3>3 · Look beyond CAPEX</h3><p class="small">LCC justifies efficient equipment through operating savings.</p></div>
+    <div class="card"><h3>4 · Choose the rate thoughtfully</h3><p class="small">MARR vs social discount rate decides long-lived projects.</p></div>
+    <div class="card"><h3>5 · Close the loop</h3><p class="small">Reuse, remanufacture and recycle — inner loops keep most value.</p></div>
+    <div class="card gold"><h3>Always</h3><p class="small">Turn sustainability into cash flows and decide with PW, AW, B/C — plus a TBL check.</p></div>
+  </div>
+</section>
+
+
+</div>
+<nav class="toc"></nav>
+<div class="bar"><button id="bToc" title="Menu (M)">☰</button><button id="bPrev" title="Previous">◀</button><button id="bNext" title="Next">▶</button>
+<span id="num"></span><span class="ttl" id="ttl"></span><button id="bAll" title="Reveal all steps (A)">Reveal steps</button><button id="bFs" title="Fullscreen (F)">⛶</button></div>
+<script>/* Minimal slide engine: scaling stage, keyboard/touch nav, step fragments, TOC, slide hooks */
+(function(){
+  const deck=document.querySelector('.deck');
+  const slides=[...deck.querySelectorAll(':scope > .slide')];
+  const bar=document.querySelector('.bar'), prog=document.querySelector('.progress');
+  const num=document.getElementById('num'), ttl=document.getElementById('ttl'), toc=document.querySelector('.toc');
+  let cur=0;
+  window.Hooks=window.Hooks||{};
+  function fit(){const s=Math.min(innerWidth/1280,(innerHeight-46)/720);deck.style.transform=`translate(-50%,calc(-50% - 23px)) scale(${s})`;}
+  addEventListener('resize',fit);fit();
+  document.querySelectorAll('.slide svg[width][height]').forEach(v=>{if(!v.getAttribute('viewBox'))v.setAttribute('viewBox',`0 0 ${v.getAttribute('width')} ${v.getAttribute('height')}`)});
+  const titleOf=s=>s.dataset.title||(s.querySelector('h1,h2')||{}).textContent||'Slide';
+  slides.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+(i+1);a.innerHTML=`<span>${i+1}</span>${titleOf(s).trim()}`;a.onclick=e=>{e.preventDefault();go(i);toc.classList.remove('open')};toc.appendChild(a)});
+  const steps=s=>[...s.querySelectorAll('.step')];
+  function go(i,showAll){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('past',k<i)});
+    const st=steps(slides[i]);st.forEach(e=>e.classList.toggle('on',!!showAll));
+    cur=i;history.replaceState(null,'','#'+(i+1));
+    num.textContent=`${i+1} / ${slides.length}`;ttl.textContent=titleOf(slides[i]);
+    prog.style.width=((i+1)/slides.length*100)+'%';
+    [...toc.children].forEach((a,k)=>a.classList.toggle('cur',k===i));
+    const id=slides[i].id; if(id&&Hooks[id]) try{Hooks[id](slides[i])}catch(e){console.error(e)}
+  }
+  function next(){const h=steps(slides[cur]).filter(e=>!e.classList.contains('on'));if(h.length){h[0].classList.add('on');h[0].scrollIntoView&&0;return}go(cur+1)}
+  function prev(){const on=steps(slides[cur]).filter(e=>e.classList.contains('on'));if(on.length){on[on.length-1].classList.remove('on');return}go(cur-1,true)}
+  window.Deck={go,next,prev,revealAll:()=>steps(slides[cur]).forEach(e=>e.classList.add('on'))};
+  addEventListener('keydown',e=>{
+    const t=e.target.tagName; if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA') return;
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    else if(e.key==='m'||e.key==='M'||e.key==='o'||e.key==='O')toc.classList.toggle('open');
+    else if(e.key==='a'||e.key==='A')Deck.revealAll();
+  });
+  let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)(d<0?next:prev)();tx=null});
+  document.getElementById('bPrev').onclick=prev;document.getElementById('bNext').onclick=next;
+  document.getElementById('bAll').onclick=()=>Deck.revealAll();
+  document.getElementById('bToc').onclick=()=>toc.classList.toggle('open');
+  document.getElementById('bFs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  let idle;addEventListener('mousemove',()=>{bar.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>bar.classList.add('hide'),3000)});
+  const start=parseInt(location.hash.slice(1))||1;
+  window.addEventListener('load',()=>go(start-1));
+})();
+
+/* ---------- small SVG helpers used by the interactive figures ---------- */
+const SVGNS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,attrs){const t=el('text',Object.assign({x,y,'font-size':18,fill:'#1a2038'},attrs||{}),parent);t.textContent=s;return t}
+function fmt(v,d){d=d===undefined?0:d;return Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function money(v,d){return (v<0?'−$':'$')+fmt(Math.abs(v),d||0)}
+/* Plot: maps data coords to an SVG box and draws axes */
+function Plot(svg,o){
+  const W=+svg.getAttribute('width')||o.W, H=+svg.getAttribute('height')||o.H;
+  const p=Object.assign({l:80,r:20,t:20,b:56},o.pad||{});
+  const X=v=>p.l+(v-o.x0)/(o.x1-o.x0)*(W-p.l-p.r), Y=v=>H-p.b-(v-o.y0)/(o.y1-o.y0)*(H-p.t-p.b);
+  svg.innerHTML='';
+  const g=el('g',{},svg);
+  (o.yt||[]).forEach(v=>{el('line',{x1:p.l,x2:W-p.r,y1:Y(v),y2:Y(v),stroke:'#ebe7dc'},g);txt(g,p.l-10,Y(v)+6,o.yf?o.yf(v):v,{'text-anchor':'end','font-size':16,fill:'#5b6280'})});
+  (o.xt||[]).forEach(v=>{txt(g,X(v),H-p.b+24,o.xf?o.xf(v):v,{'text-anchor':'middle','font-size':16,fill:'#5b6280'})});
+  el('line',{x1:p.l,x2:W-p.r,y1:Y(o.y0),y2:Y(o.y0),stroke:'#1a2038','stroke-width':2},g);
+  el('line',{x1:p.l,x2:p.l,y1:p.t,y2:H-p.b,stroke:'#1a2038','stroke-width':2},g);
+  if(o.xl)txt(g,(p.l+W-p.r)/2,H-8,o.xl,{'text-anchor':'middle','font-size':17,fill:'#5b6280'});
+  if(o.yl){const t=txt(g,18,(p.t+H-p.b)/2,o.yl,{'text-anchor':'middle','font-size':17,fill:'#5b6280'});t.setAttribute('transform',`rotate(-90 18 ${(p.t+H-p.b)/2})`)}
+  return {X,Y,g,W,H,p,
+    path(pts,a){return el('path',Object.assign({d:'M'+pts.map(q=>X(q[0])+','+Y(q[1])).join('L'),fill:'none','stroke-width':3.5,'stroke-linejoin':'round'},a),g)},
+    dot(x,y,a){return el('circle',Object.assign({cx:X(x),cy:Y(y),r:7},a),g)},
+    text(x,y,s,a){return txt(g,X(x),Y(y),s,a)}};
+}
+/* draw-on animation for a path */
+function drawOn(path,ms){const L=path.getTotalLength();path.style.strokeDasharray=L;path.style.strokeDashoffset=L;path.getBoundingClientRect();path.style.transition=`stroke-dashoffset ${ms||1200}ms ease`;path.style.strokeDashoffset=0}
+function bindRange(id,cb,fmtf){const r=document.getElementById(id),o=document.getElementById(id+'_o');const f=()=>{if(o)o.textContent=fmtf?fmtf(+r.value):r.value;cb()};r.addEventListener('input',f);return r}
+</script>
+
+<script>
+Hooks.tbl=function(){const P=[['PLANET','Environmental',320,170,'#2e7d5b','Carbon footprint, resource depletion, water consumption, biodiversity impact and waste generation.'],['PROFIT','Economic',220,320,'#1f2a5a','Net present value (NPV), internal rate of return (IRR), operational efficiency and local job creation.'],['PEOPLE','Social',420,320,'#d99a1e','Public health, workplace safety, community equity, noise and air quality, stakeholder acceptance.']];
+  const s=tb_svg;s.innerHTML='';P.forEach((p,i)=>{const c=el('circle',{cx:p[2],cy:p[3],r:0,fill:p[4],opacity:.75,style:'cursor:pointer;mix-blend-mode:multiply'},s);c.style.transition='r .7s';setTimeout(()=>c.setAttribute('r',150),i*300);
+   txt(s,p[2]+(i===1?-60:i===2?60:0),p[3]+(i===0?-60:30),p[0],{'text-anchor':'middle','font-size':24,'font-weight':800,fill:'#fff','pointer-events':'none'});txt(s,p[2]+(i===1?-60:i===2?60:0),p[3]+(i===0?-34:56),'('+p[1]+')',{'text-anchor':'middle','font-size':17,fill:'#fff','pointer-events':'none'});
+   c.onclick=()=>tb_info.innerHTML=`<h3 style="font-size:32px;color:${p[4]}">${p[0]} · ${p[1]}</h3><p>${p[5]}</p>`});
+  const b=el('rect',{x:255,y:250,width:130,height:48,rx:8,fill:'#fff',opacity:.95},s);txt(s,320,270,'Sustainable',{'text-anchor':'middle','font-size':16,'font-weight':700});txt(s,320,290,'engineering',{'text-anchor':'middle','font-size':16,'font-weight':700});
+  tb_info.innerHTML='<h3>Engineering takeaway</h3><p>A project with a high NPV is no longer viable if it creates severe environmental liabilities. Click a circle.</p>';};
+Hooks.pigou=function(){const d=()=>{const t=+pg_t.value;const P=Plot(pg_svg,{x0:0,x1:100,y0:0,y1:100,xt:[0,25,50,75,100],yt:[0,25,50,75,100],xl:'Quantity',yl:'Price / cost'});
+  P.path([[0,90],[100,10]],{stroke:'#1f2a5a'});P.text(5,92,'Demand (benefit)',{'font-size':16,fill:'#1f2a5a','font-weight':700});
+  P.path([[0,10],[100,70]],{stroke:'#9aa3c7','stroke-dasharray':'8 6'});P.text(72,58,'Private cost',{'font-size':16,fill:'#5b6280'});
+  P.path([[0,40],[100,100]],{stroke:'#c2413a'});P.text(55,85,'Social cost = private + external ($30)',{'font-size':16,fill:'#c2413a'});
+  P.path([[0,10+t],[100,70+t]],{stroke:'#b8964a','stroke-width':4});P.text(80,70+t-4,'Supply + tax',{'font-size':15,fill:'#9a7a2f'});
+  const q=(80-t)/1.4,p=90-0.8*q;P.dot(q,p,{fill:'#b8964a',r:9});const qs=50/1.4;P.dot(qs,90-0.8*qs,{fill:'#c2413a',r:6});
+  el('line',{x1:P.X(q),x2:P.X(q),y1:P.Y(p),y2:P.Y(0),stroke:'#b8964a','stroke-dasharray':'4 4'},P.g);pg_q.textContent=q.toFixed(1)+(Math.abs(t-30)<1?' ✔ optimal':'');pg_p.textContent='$'+p.toFixed(1);};
+  bindRange('pg_t',d,v=>'$'+v);pg_t_o.textContent='$'+pg_t.value;d();};
+Hooks.lcc=function(){const d=()=>{const e=+lc_e.value,c=+lc_c.value,i=+lc_i.value,n=+lc_n.value;const pa=(1-Math.pow(1+i,-n))/i;
+  const sys=[['Standard (low CAPEX)',25,9*e,3,30*c/1000],['Efficient (high CAPEX)',40,5.5*e,2,8*c/1000]];const s=lc_svg;s.innerHTML='';const cols=['#1f2a5a','#2e7d5b','#7fbf9f','#d99a1e'],lab=['CAPEX','Energy','O&M','Environmental / carbon'];
+  const tot=sys.map(a=>[a[1],a[2]*pa,a[3]*pa,a[4]*pa]);const mx=Math.max(...tot.map(a=>a.reduce((x,y)=>x+y)))*1.1;
+  tot.forEach((a,k)=>{let y=430;const x=110+k*260;a.forEach((v,j)=>{const h=v/mx*390;y-=h;const r=el('rect',{x,y:430,width:160,height:0,fill:cols[j]},s);r.style.transition='all .7s';const yy=y;setTimeout(()=>{r.setAttribute('y',yy);r.setAttribute('height',h)},50+j*120)});
+   txt(s,x+80,y-10,'$'+a.reduce((p,q)=>p+q).toFixed(0)+'k',{'text-anchor':'middle','font-size':20,'font-weight':800});txt(s,x+80,455,sys[k][0],{'text-anchor':'middle','font-size':16})});
+  lab.forEach((l,j)=>{el('rect',{x:470,y:20+j*24,width:16,height:16,fill:cols[j]},s);txt(s,492,33+j*24,l,{'font-size':15})});
+  txt(s,20,24,'Present-worth cost ($k)',{'font-size':15,fill:'#5b6280'});};
+  [['lc_e',v=>v.toFixed(2)+'×'],['lc_c',v=>'$'+v],['lc_i',v=>(v*100).toFixed(1)+'%'],['lc_n',v=>v+' yr']].forEach(a=>{bindRange(a[0],d,a[1]);document.getElementById(a[0]+'_o').textContent=a[1](+document.getElementById(a[0]).value)});d();};
+Hooks.motor=function(){const d=()=>{const h=+mo_h.value,c=+mo_c.value,t=+mo_t.value,i=+mo_i.value,n=+mo_n.value;const pa=(1-Math.pow(1+i,-n))/i;
+  const pw=(eta,cap)=>{const kwh=74.6/eta*h;return [cap,kwh*c*pa,kwh*0.4/1000*t*pa]};const A=pw(.91,8000),B=pw(.954,10500);const sa=A.reduce((x,y)=>x+y),sb=B.reduce((x,y)=>x+y);
+  mo_a.textContent=money(sa);mo_b.textContent=money(sb);mo_s.textContent=money(sa-sb);mo_s.style.color=sa>sb?'#23865f':'#c2413a';
+  const s=mo_svg;s.innerHTML='';const mx=Math.max(sa,sb)*1.12;const cols=['#1f2a5a','#2e7d5b','#d99a1e'];
+  [[A,'Standard 91.0%'],[B,'Premium 95.4%']].forEach((a,k)=>{let y=420;const x=120+k*250;a[0].forEach((v,j)=>{const hh=v/mx*380;y-=hh;el('rect',{x,y,width:150,height:hh,fill:cols[j]},s)});txt(s,x+75,y-10,money(a[0].reduce((p,q)=>p+q)),{'text-anchor':'middle','font-size':19,'font-weight':800});txt(s,x+75,448,a[1],{'text-anchor':'middle','font-size':17})});
+  ['CAPEX','Energy (PW)','Carbon (PW)'].forEach((l,j)=>{el('rect',{x:20,y:20+j*24,width:16,height:16,fill:cols[j]},s);txt(s,42,33+j*24,l,{'font-size':15})});};
+  [['mo_h',v=>fmt(v)],['mo_c',v=>'$'+v.toFixed(2)],['mo_t',v=>'$'+v],['mo_i',v=>(v*100).toFixed(1)+'%'],['mo_n',v=>v+' yr']].forEach(a=>{bindRange(a[0],d,a[1]);document.getElementById(a[0]+'_o').textContent=a[1](+document.getElementById(a[0]).value)});d();};
+const LCA={st:['1. Raw|materials','2. Manufacturing|& processing','3. Transport &|distribution','4. Use &|maintenance','5. End of life|(disposal)'],cols:['#1f2a5a','#2c4f7e','#2e7d5b','#5aa383','#8a8a8a'],
+ set(k){const s=la_svg;s.innerHTML='';this.st.forEach((t,i)=>{const x=20+i*228;const on=i<Math.min(k,5);const g=el('g',{opacity:on?1:.25},s);g.style.transition='opacity .5s';el('rect',{x,y:60,width:205,height:110,rx:14,fill:this.cols[i]},g);
+   const [l1,l2]=t.split('|');txt(g,x+102,108,l1.trim(),{'text-anchor':'middle',fill:'#fff','font-size':19,'font-weight':700});txt(g,x+102,134,l2.trim(),{'text-anchor':'middle',fill:'#fff','font-size':19,'font-weight':700});
+   if(i<4)txt(s,x+214,122,'▶',{'font-size':18,fill:'#5b6280'})});
+  el('rect',{x:16,y:52,width:Math.min(k,5)*228-10,height:126,rx:18,fill:'none',stroke:'#c2413a','stroke-width':3,'stroke-dasharray':'8 6'},s);
+  if(k===6){const p=el('path',{d:'M1050 175 C1000 290 160 290 120 175',fill:'none',stroke:'#b8964a','stroke-width':5},s);drawOn(p,1400);txt(s,585,280,'Cradle-to-cradle loop: recycling, remanufacturing & reuse',{'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#9a7a2f'})}
+  txt(s,20,34,k===2?'Cradle-to-gate: up to the factory gate':k===5?'Cradle-to-grave: all five life stages':'Cradle-to-cradle: end of life feeds new raw material',{'font-size':21,'font-weight':700,fill:'#c2413a'})}};
+Hooks.lca=()=>LCA.set(5);
+Hooks.disc=function(){const d=()=>{const i=+dc_i.value,t=+dc_t.value;const P=Plot(dc_svg,{x0:0,x1:100,y0:0,y1:1000,xt:[0,20,40,60,80,100],yt:[0,200,400,600,800,1000],xl:'Years into the future, t',yl:'PV of $1,000'});
+  [[.015,'#2e7d5b','SDR 1.5%'],[.05,'#d99a1e','5%'],[.10,'#1f2a5a','MARR 10%']].forEach((r,k)=>{const pts=[];for(let x=0;x<=100;x++)pts.push([x,1000/Math.pow(1+r[0],x)]);P.path(pts,{stroke:r[1],'stroke-width':3});P.text(70,900-k*60,'— '+r[2],{'font-size':16,fill:r[1],'font-weight':700})});
+  const pts=[];for(let x=0;x<=100;x++)pts.push([x,1000/Math.pow(1+i,x)]);P.path(pts,{stroke:'#c2413a','stroke-width':4,'stroke-dasharray':'8 5'});const pv=1000/Math.pow(1+i,t);P.dot(t,pv,{fill:'#c2413a',r:9});dc_pv.textContent=money(pv,2);};
+  bindRange('dc_i',d,v=>(v*100).toFixed(1)+'%');bindRange('dc_t',d,v=>v+' yr');dc_i_o.textContent='10.0%';dc_t_o.textContent='50 yr';d();};
+Hooks.linear=function(){const s=ln_svg;s.innerHTML='';const L=['Take','Make','Use','Dispose'];txt(s,20,30,'LINEAR',{'font-size':22,'font-weight':800,fill:'#c2413a'});
+  L.forEach((l,i)=>{el('rect',{x:20+i*140,y:50,width:120,height:60,rx:12,fill:i===3?'#8a8a8a':'#1f2a5a'},s);txt(s,80+i*140,87,l,{'text-anchor':'middle',fill:'#fff','font-size':20,'font-weight':700});if(i<3)txt(s,143+i*140,88,'→',{'font-size':22})});
+  txt(s,600,87,'🗑 landfill / incineration',{'font-size':19,fill:'#8a8a8a'});
+  txt(s,20,180,'CIRCULAR',{'font-size':22,'font-weight':800,fill:'#2e7d5b'});const cx=575,cy=275,R=85;const C=['Design','Make','Use','Repair / reuse','Remanufacture','Recycle'];
+  el('circle',{cx,cy,r:R,fill:'none',stroke:'#cde8d9','stroke-width':30},s);C.forEach((c,i)=>{const a=-Math.PI/2+i*Math.PI/3;const x=cx+(R+95)*Math.cos(a),y=cy+(R+40)*Math.sin(a);txt(s,x,y+6,c,{'text-anchor':'middle','font-size':18,'font-weight':700,fill:'#2e7d5b'})});
+  const dots=[...Array(8)].map(()=>el('circle',{r:9,fill:'#2e7d5b'},s));const lin=[...Array(4)].map(()=>el('circle',{r:9,fill:'#c2413a'},s));let t0=performance.now();clearInterval(Hooks._ln);
+  Hooks._ln=setInterval(()=>{const t=(performance.now()-t0)/1000;dots.forEach((d,k)=>{const a=t*0.9+k*Math.PI/4;d.setAttribute('cx',cx+R*Math.cos(a));d.setAttribute('cy',cy+R*Math.sin(a))});
+   lin.forEach((d,k)=>{const u=((t*0.25+k/4)%1);d.setAttribute('cx',30+u*560);d.setAttribute('cy',125);d.setAttribute('opacity',1-u*0.8)})},40);
+  txt(s,cx,cy+6,'value kept in use',{'text-anchor':'middle','font-size':16,fill:'#5b6280'});};
+Hooks.butterfly=function(){const s=bf_svg;s.innerHTML='';const I={Share:'Maximise utilisation: shared tools, vehicles, machines. Innermost and most valuable loop.',Maintain:'Maintain and prolong: keep the product working longer.',Reuse:'Reuse and redistribute: second-hand markets, reuse of parts.',Remanufacture:'Refurbish and remanufacture: restore to as-new condition and warranty.',Recycle:'Recycle: recover materials — the outermost loop, losing the embodied work.',Cascade:'Cascade biological materials through further uses (timber → panels → fuel).',Regenerate:'Return nutrients to the biosphere (composting, anaerobic digestion) and regenerate natural systems.'};
+  const cx=300,cy=250;el('rect',{x:cx-50,y:30,width:100,height:440,rx:16,fill:'#1f2a5a'},s);['Parts maker','Product maker','Service provider','User'].forEach((t,k)=>{const w=t.split(' ');txt(s,cx,110+k*95,w[0],{'text-anchor':'middle',fill:'#fff','font-size':16,'font-weight':700});if(w[1])txt(s,cx,130+k*95,w[1],{'text-anchor':'middle',fill:'#fff','font-size':15})});
+  const loop=(name,side,r,col,k)=>{const x0=side>0?cx+50:cx-50;const d=`M${x0} ${cy-r} A${r} ${r} 0 0 ${side>0?1:0} ${x0} ${cy+r}`;
+   const p=el('path',{d,fill:'none',stroke:col,'stroke-width':12,'stroke-linecap':'round',style:'cursor:pointer'},s);setTimeout(()=>drawOn(p,800),k*150);p.onclick=()=>{bf_info.innerHTML=`<h3 style="color:${col}">${name}</h3><p>${I[name]}</p>`};
+   const a=side>0?-0.25:Math.PI+0.25;txt(s,x0+side*(r*Math.cos(Math.abs(a-(side>0?0:Math.PI)))+10),cy+r*Math.sin(-0.25)*-1+(-r*0.25)+6,'',{});
+   const lx=x0+side*(r+10),ly=cy-r*0.15+k*0;const t=txt(s,x0+side*(r+12),cy+6,name,{'text-anchor':side>0?'start':'end','font-size':16,'font-weight':700,fill:col});t.setAttribute('transform',`rotate(${side>0?0:0})`)};
+  [['Share',60,'#1f2a5a'],['Maintain',105,'#2c4f7e'],['Reuse',150,'#3f6ea6'],['Remanufacture',195,'#5d8cc2'],['Recycle',240,'#8aa8d6']].forEach((a,k)=>{});
+  const T=[['Share',40,'#1f2a5a'],['Maintain',85,'#2c4f7e'],['Reuse',130,'#3f6ea6'],['Remanufacture',175,'#5d8cc2'],['Recycle',215,'#8aa8d6']];
+  T.forEach((a,k)=>{const x0=cx+50,r=a[1];const p=el('path',{d:`M${x0} ${cy-r} A${r*0.9} ${r} 0 0 1 ${x0} ${cy+r}`,fill:'none',stroke:a[2],'stroke-width':11,'stroke-linecap':'round',style:'cursor:pointer'},s);setTimeout(()=>drawOn(p,800),k*150);
+   p.onclick=()=>{bf_info.innerHTML=`<h3 style="color:${a[2]}">${a[0]}</h3><p>${I[a[0]]}</p>`};const lb=txt(s,x0+r*0.9+12,cy+6-(k%2?0:0),'',{});lb.remove();
+   const g=el('g',{style:'cursor:pointer'},s);txt(g,560,90+k*44,a[0],{'font-size':17,'font-weight':700,fill:a[2]});el('line',{x1:555,y1:85+k*44,x2:x0+r*0.9*Math.cos(-0.9),y2:cy+r*Math.sin(-0.9)*1,stroke:a[2],'stroke-width':1.5,'stroke-dasharray':'3 3'},g);g.onclick=p.onclick});
+  const B=[['Cascade',110,'#2e7d5b'],['Regenerate',190,'#5aa383']];
+  B.forEach((a,k)=>{const x0=cx-50,r=a[1];const p=el('path',{d:`M${x0} ${cy-r} A${r*0.9} ${r} 0 0 0 ${x0} ${cy+r}`,fill:'none',stroke:a[2],'stroke-width':11,'stroke-linecap':'round',style:'cursor:pointer'},s);setTimeout(()=>drawOn(p,800),k*150);
+   p.onclick=()=>{bf_info.innerHTML=`<h3 style="color:${a[2]}">${a[0]}</h3><p>${I[a[0]]}</p>`};{const tx=k?x0-135+4:x0-50;const t=txt(s,tx,cy+(k?0:6),a[0],{'text-anchor':'middle','font-size':16,'font-weight':700,fill:a[2]});if(k)t.setAttribute('transform',`rotate(-90 ${tx} ${cy})`)}});
+  txt(s,110,480,'BIOLOGICAL CYCLE',{'text-anchor':'middle','font-size':17,'font-weight':800,fill:'#2e7d5b'});txt(s,520,480,'TECHNICAL CYCLE',{'text-anchor':'middle','font-size':17,'font-weight':800,fill:'#1f2a5a'});
+  bf_info.innerHTML='<h3>Inner loops first</h3><p>The tighter the loop, the more of the product\'s value, energy and labour is kept. Click any loop or label.</p>';};
+Hooks.rladder=function(){const R=[['R0 Refuse','Make the product redundant or offer the function another way.'],['R1 Rethink','Use the product more intensively (sharing, multi-function).'],['R2 Reduce','Use fewer materials and less energy in making and using it.'],['R3 Reuse','Another user reuses the discarded product in good condition.'],['R4 Repair','Repair and maintain a defective product so it keeps its function.'],['R5 Refurbish','Restore an old product and bring it up to date.'],['R6 Remanufacture','Use parts of discarded products in a new product with the same function.'],['R7 Repurpose','Use the product or its parts in a new product with a different function.'],['R8 Recycle','Process materials to obtain the same or lower-grade quality.'],['R9 Recover','Incinerate materials with energy recovery — the last resort.']];
+  rl_list.innerHTML=R.map((r,i)=>`<button class="btn" data-i="${i}" style="text-align:left;font-size:19px;padding:6px 14px;background:hsl(${150-i*15},45%,${30+i*3}%);animation:floatIn .4s ${i*.06}s both;margin-left:${i*14}px">${r[0]}</button>`).join('');
+  const show=i=>rl_info.innerHTML=`<div style="font-size:54px;font-weight:800;color:hsl(${150-i*15},45%,32%)">${R[i][0].split(' ')[0]}</div><h3 style="font-size:30px">${R[i][0].split(' ')[1]}</h3><p>${R[i][1]}</p><p class="small muted">Circularity: ${i<3?'smarter use & making':i<8?'extend lifespan of product & parts':'useful application of materials'}</p>`;
+  rl_list.querySelectorAll('button').forEach(b=>b.onclick=()=>show(+b.dataset.i));show(6);};
+Hooks.loop=function(){const d=()=>{const m=+lp_m.value,r=+lp_r.value,e=+lp_e.value,sv=+lp_s.value;const E=m*((1-r)*e+r*e*(1-sv));lp_E.textContent=fmt(E/1000,0);lp_C.textContent=fmt(E*0.4/1000,0);lp_V.textContent=fmt(m*(1-r),0);
+  const s=lp_svg;s.innerHTML='';const cx=320,cy=230;el('circle',{cx,cy,r:150,fill:'none',stroke:'#e6e3da','stroke-width':40},s);
+  const C=2*Math.PI*150;const a=el('circle',{cx,cy,r:150,fill:'none',stroke:'#2e7d5b','stroke-width':40,'stroke-dasharray':C,'stroke-dashoffset':C*(1-r),transform:`rotate(-90 ${cx} ${cy})`},s);a.style.transition='stroke-dashoffset .6s';
+  txt(s,cx,cy-8,Math.round(r*100)+'%',{'text-anchor':'middle','font-size':48,'font-weight':800,fill:'#2e7d5b'});txt(s,cx,cy+24,'recycled content',{'text-anchor':'middle','font-size':17,fill:'#5b6280'});
+  txt(s,cx,440,'Energy vs all-primary: −'+Math.round(r*sv*100)+'%',{'text-anchor':'middle','font-size':20,'font-weight':700,fill:'#1f2a5a'});};
+  [['lp_m',v=>v+' t'],['lp_r',v=>Math.round(v*100)+'%'],['lp_e',v=>fmt(v)],['lp_s',v=>Math.round(v*100)+'%']].forEach(a=>{bindRange(a[0],d,a[1]);document.getElementById(a[0]+'_o').textContent=a[1](+document.getElementById(a[0]).value)});d();};
+</script>
+
+</body></html>
