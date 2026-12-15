@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MKT 4463 · Week 11 · Cost Analysis Methods</title><style>:root{
+  --navy:#1f2a5a; --navy2:#2c3d7e; --gold:#b8964a; --gold2:#e7d6aa; --ink:#1a2038; --muted:#5b6280;
+  --bg:#f6f4ee; --card:#ffffff; --line:#dcd7c9; --red:#c2413a; --green:#23865f; --amber:#d99a1e; --teal:#1d7f8c; --sky:#e9eef9;
+  --font:"Segoe UI","Inter","Roboto","Helvetica Neue",Arial,sans-serif;
+  --mono:"Cascadia Code","Consolas","Menlo",monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#141a33;font-family:var(--font);color:var(--ink);overflow:hidden}
+.deck{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:52px 64px 70px;opacity:0;visibility:hidden;
+  transform:translateX(30px);transition:opacity .45s ease,transform .45s ease,visibility 0s linear .45s;overflow:hidden;
+  font-size:27px;line-height:1.38}
+.slide.active{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.slide.past{transform:translateX(-30px)}
+.slide::before{content:"";position:absolute;left:0;top:0;bottom:0;width:10px;background:linear-gradient(var(--navy),var(--gold))}
+.slide h1{font-size:60px;line-height:1.08;margin:0 0 12px;color:var(--navy);letter-spacing:-.5px}
+.slide h2{font-size:44px;line-height:1.1;margin:0 0 22px;color:var(--navy);letter-spacing:-.3px}
+.slide h2 .tag{font-size:20px;vertical-align:middle;background:var(--gold2);color:#6b5420;padding:4px 12px;border-radius:30px;margin-left:12px;letter-spacing:.5px;font-weight:600}
+.slide h3{font-size:30px;margin:0 0 10px;color:var(--navy2)}
+.slide p{margin:0 0 14px}
+.slide ul,.slide ol{margin:0 0 12px;padding-left:34px}
+.slide li{margin:0 0 9px}
+.slide li::marker{color:var(--gold)}
+.small{font-size:22px}.xsmall{font-size:20px}.big{font-size:32px}
+.muted{color:var(--muted)}
+b,strong{color:var(--navy)}
+.hl{color:var(--red);font-weight:700}
+.gold{color:#9a7a2f}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:start}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.c64{grid-template-columns:1.5fr 1fr}.c46{grid-template-columns:1fr 1.5fr}.c73{grid-template-columns:1.9fr 1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;box-shadow:0 2px 0 rgba(0,0,0,.03)}
+.card h3{font-size:27px;margin-bottom:6px}
+.card.navy{background:var(--navy);color:#fff;border:none}.card.navy b,.card.navy h3{color:var(--gold2)}
+.card.gold{background:#fbf5e6;border-color:var(--gold2)}
+.card.sky{background:var(--sky);border-color:#cdd8f0}
+.pill{display:inline-block;padding:3px 14px;border-radius:30px;background:var(--sky);color:var(--navy);font-weight:600;font-size:21px;margin:0 6px 6px 0}
+.formula{background:#fff;border:2px solid var(--gold2);border-radius:14px;padding:14px 24px;font-size:32px;text-align:center;font-family:"Cambria Math","Cambria","Times New Roman",serif;color:var(--navy)}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;font-size:.9em}
+.frac>span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.frac>span:last-child{padding:0 4px}
+table.t{border-collapse:collapse;width:100%;font-size:21px;background:#fff;border-radius:12px;overflow:hidden}
+table.t th{background:var(--navy);color:#fff;text-align:left;padding:8px 12px;font-weight:600}
+table.t td{padding:7px 12px;border-bottom:1px solid #ece8dc}
+table.t tr:nth-child(even) td{background:#faf8f2}
+table.t td.n,table.t th.n{text-align:right;font-variant-numeric:tabular-nums}
+table.t tr.tot td{font-weight:700;background:var(--gold2)!important}
+/* title slide */
+.slide.title{background:radial-gradient(circle at 85% 20%,#2d3f86 0,#1f2a5a 45%,#141a3a 100%);color:#fff}
+.slide.title::before{display:none}
+.slide.title h1{color:#fff;font-size:72px}
+.slide.title .sub{font-size:34px;color:var(--gold2);margin-bottom:30px}
+.slide.title .meta{font-size:24px;opacity:.85}
+.slide.title .logo{position:absolute;left:64px;top:46px;height:84px;background:#fff;border-radius:14px;padding:8px 14px}
+.slide.title .star{position:absolute;right:-80px;bottom:-80px;width:520px;opacity:.12}
+.slide.title .tocmini{position:absolute;right:64px;top:180px;width:420px;font-size:22px;line-height:1.6;border-left:3px solid var(--gold);padding-left:24px;opacity:.95}
+.slide.section{background:linear-gradient(120deg,var(--navy),#2a3a7c);color:#fff}
+.slide.section::before{background:var(--gold)}
+.slide.section h2{color:#fff;font-size:64px;margin-top:180px}
+.slide.section .num{font-size:120px;font-weight:800;color:var(--gold);opacity:.9;position:absolute;right:80px;top:120px}
+.slide.section p{font-size:30px;color:var(--gold2);max-width:900px}
+/* fragments */
+.step{opacity:0;transform:translateY(12px);transition:opacity .35s,transform .35s}
+.step.on{opacity:1;transform:none}
+.solution .step{border-left:4px solid var(--gold);padding:6px 0 6px 16px;margin-bottom:8px;background:linear-gradient(90deg,#fbf5e6,transparent 70%)}
+.solution .step .sn{display:inline-block;min-width:92px;font-weight:700;color:var(--gold);font-size:21px;text-transform:uppercase;letter-spacing:1px}
+.answer,.solution .step.answer{background:var(--navy);color:#fff;border-radius:12px;padding:10px 18px;font-weight:600}
+.answer b,.solution .step.answer b{color:var(--gold2)}
+.solution .step.answer{border-left:4px solid var(--gold);padding:10px 18px}
+.problem{background:#fff;border:1px solid var(--line);border-left:8px solid var(--navy);border-radius:12px;padding:14px 20px;font-size:23px;margin-bottom:14px}
+.problem .src{font-size:18px;color:var(--muted);display:block;margin-top:6px}
+/* chrome */
+.bar{position:fixed;left:0;right:0;bottom:0;height:46px;display:flex;align-items:center;gap:10px;padding:0 14px;background:rgba(15,20,42,.92);color:#cfd5ee;font-size:15px;z-index:10;transition:opacity .3s}
+.bar.hide{opacity:0}.bar:hover{opacity:1}
+.bar button{background:#2a3566;color:#fff;border:0;border-radius:8px;height:32px;min-width:38px;padding:0 12px;font-size:15px;cursor:pointer}
+.bar button:hover{background:var(--gold);color:#1a2038}
+.bar .ttl{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.85}
+.progress{position:fixed;left:0;top:0;height:5px;background:var(--gold);z-index:11;transition:width .4s}
+.toc{position:fixed;right:0;top:0;bottom:46px;width:380px;background:#fff;z-index:12;transform:translateX(100%);transition:transform .3s;overflow:auto;box-shadow:-10px 0 30px rgba(0,0,0,.3)}
+.toc.open{transform:none}
+.toc a{display:block;padding:9px 18px;border-bottom:1px solid #eee;color:var(--ink);text-decoration:none;font-size:15px}
+.toc a:hover,.toc a.cur{background:var(--sky)}
+.toc a span{color:var(--muted);display:inline-block;width:34px}
+.hint{position:fixed;right:16px;top:14px;color:#9aa3c7;font-size:13px;z-index:9;opacity:.8}
+/* widgets */
+.widget{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.ctrl{display:flex;align-items:center;gap:12px;font-size:21px;margin:6px 0}
+.ctrl label{min-width:200px;color:var(--muted)}
+.ctrl input[type=range]{flex:1;accent-color:var(--navy);height:26px}
+.ctrl output{min-width:110px;text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-size:20px;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--gold);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.kpi{display:flex;gap:14px;flex-wrap:wrap}
+.kpi div{flex:1;min-width:150px;background:var(--sky);border-radius:12px;padding:8px 14px;font-size:18px;color:var(--muted)}
+.kpi div b{display:block;font-size:30px;color:var(--navy);font-variant-numeric:tabular-nums}
+svg text{font-family:var(--font)}
+.photo{border-radius:14px;box-shadow:0 8px 24px rgba(20,26,51,.18);background:#fff}
+.caption{font-size:17px;color:var(--muted);margin-top:6px}
+.footer-src{position:absolute;left:64px;bottom:58px;font-size:15px;color:var(--muted)}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+@keyframes dash{to{stroke-dashoffset:0}}
+@keyframes floatIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.slide.active .anim-in>*{animation:floatIn .6s both}
+.slide.active .anim-in>*:nth-child(2){animation-delay:.12s}.slide.active .anim-in>*:nth-child(3){animation-delay:.24s}
+.slide.active .anim-in>*:nth-child(4){animation-delay:.36s}.slide.active .anim-in>*:nth-child(5){animation-delay:.48s}
+.slide.active .anim-in>*:nth-child(6){animation-delay:.6s}.slide.active .anim-in>*:nth-child(7){animation-delay:.72s}
+.slide.active .anim-in>*:nth-child(8){animation-delay:.84s}.slide.active .anim-in>*:nth-child(9){animation-delay:.96s}
+.slide.active .anim-in>*:nth-child(10){animation-delay:1.08s}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  .bar,.progress,.toc,.hint{display:none}
+  .deck{position:static;transform:none!important;width:auto;height:auto}
+  .slide{position:relative;opacity:1;visibility:visible;transform:none;width:1280px;height:720px;page-break-after:always;break-after:page}
+  .step{opacity:1;transform:none}
+  @page{size:1280px 720px;margin:0}
+}
+
+.slide svg{max-width:100%;height:auto}
+.widget .ctrl label{min-width:150px}
+.ctrl output{min-width:92px}
+table.t.compact td{padding:4px 10px}table.t.compact th{padding:6px 10px}
+table.t td.nw{white-space:nowrap}
+table.t.nwt td{white-space:nowrap}
+</style></head>
+<body><div class="progress"></div><div class="hint">← → navigate · A reveal all · M menu · F fullscreen</div>
+<div class="deck">
+<section class="slide title" data-title="Title">
+  <img class="logo" src="data:image/png;base64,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" alt="YTU">
+  <svg class="star" viewBox="-100 -100 200 200"><polygon fill="none" stroke="#e7d6aa" stroke-width="7" points="0.0,-95.0 19.9,-48.0 67.2,-67.2 48.0,-19.9 95.0,0.0 48.0,19.9 67.2,67.2 19.9,48.0 0.0,95.0 -19.9,48.0 -67.2,67.2 -48.0,19.9 -95.0,0.0 -48.0,-19.9 -67.2,-67.2 -19.9,-48.0"/></svg>
+  <div style="margin-top:190px;max-width:700px">
+    <div class="meta" style="letter-spacing:3px;text-transform:uppercase;color:#e7d6aa">MKT 4463 · Engineering Economics · Week 11</div>
+    <h1>Cost Analysis Methods</h1>
+    <div class="sub">Cost types · Cost estimation · Cost analysis</div>
+    <div class="meta">Fall 2025–2026 · M. Garip &amp; H. Livatyalı</div>
+  </div>
+  <div class="tocmini">
+    1 · Cost types &amp; cost behaviour<br>2 · Breakeven with fixed + variable costs<br>3 · Estimate accuracy classes<br>4 · Unit, index, segmenting &amp; power-sizing models<br>5 · CBA / CEA / ABC &amp; ethics<br>6 · Nine solved problems
+  </div>
+</section>
+
+<section class="slide" data-title="Learning outcomes">
+  <h2>What you will be able to do</h2>
+  <div class="cols3 anim-in">
+    <div class="card"><h3>📌 Classify costs</h3>Fixed vs variable, sunk vs opportunity, direct vs indirect, recurring vs nonrecurring, cash vs book.</div>
+    <div class="card"><h3>📈 Model total cost</h3>Write <b>TC = FC + VC·x</b> and find the breakeven volume.</div>
+    <div class="card"><h3>🎯 Pick an estimate class</h3>Rough, semi-detailed or detailed — and the accuracy you can expect from each.</div>
+    <div class="card"><h3>🧮 Apply estimating models</h3>Per-unit, cost index, segmenting and power-sizing (cost-capacity) equations.</div>
+    <div class="card"><h3>⚖️ Compare analysis types</h3>Cost-benefit, cost-effectiveness and cost-utility analysis.</div>
+    <div class="card"><h3>🏭 Allocate overhead</h3>Activity-based costing (ABC) and indirect cost rates.</div>
+  </div>
+</section>
+
+<section class="slide section" data-title="Part 1 · Cost types"><div class="num">01</div><h2>Cost Types</h2><p>Before we estimate anything, we must agree on what kind of cost we are talking about.</p></section>
+
+<section class="slide" data-title="Average, fixed, variable, marginal">
+  <h2>Cost behaviour <span class="tag">COST TYPES</span></h2>
+  <div class="cols anim-in">
+    <div class="card"><h3>Fixed cost (FC)</h3>Stays constant whatever the level of output or activity <span class="muted">(rent, insurance, a chartered bus)</span>.</div>
+    <div class="card"><h3>Variable cost (VC)</h3>Changes in proportion to output or activity <span class="muted">(materials, a ticket per passenger)</span>.</div>
+    <div class="card"><h3>Average cost</h3>Total cost of all units ÷ number of units. Gives decision makers a per-unit picture of the investment.</div>
+    <div class="card"><h3>Marginal cost</h3>The <b>extra</b> cost of producing <b>one more</b> unit: ΔTC / Δx. For a linear cost model it equals the variable cost per unit.</div>
+  </div>
+  <div class="formula" style="margin-top:22px">Total cost&nbsp; TC = FC + VC · x &nbsp;&nbsp;|&nbsp;&nbsp; Average cost = TC / x &nbsp;&nbsp;|&nbsp;&nbsp; Marginal cost = ΔTC / Δx</div>
+</section>
+
+<section class="slide" id="avgmarg" data-title="Average vs marginal cost (interactive)">
+  <h2>Average cost falls, marginal cost stays <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c64">
+    <svg id="am_svg" width="640" height="430"></svg>
+    <div>
+      <div class="widget">
+        <div class="ctrl"><label>Fixed cost FC</label><input type="range" id="am_fc" min="50" max="600" step="25" value="225"><output id="am_fc_o"></output></div>
+        <div class="ctrl"><label>Variable cost / unit</label><input type="range" id="am_vc" min="5" max="40" step="1" value="20"><output id="am_vc_o"></output></div>
+        <div class="ctrl"><label>Units x</label><input type="range" id="am_x" min="1" max="40" step="1" value="10"><output id="am_x_o"></output></div>
+      </div>
+      <div class="kpi" style="margin-top:14px"><div>Total cost<b id="am_tc"></b></div><div>Average cost<b id="am_ac"></b></div><div>Marginal cost<b id="am_mc"></b></div></div>
+      <p class="small muted" style="margin-top:12px">Spreading the fixed cost over more units pulls the <b style="color:#c2413a">average</b> down toward the <b style="color:#1d7f8c">marginal</b> cost.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Sunk, opportunity, direct, indirect">
+  <h2>More cost categories</h2>
+  <div class="cols anim-in">
+    <div class="card gold"><h3>Sunk cost</h3>Money already spent because of a past decision. <b>Ignore it</b> in economic analysis — today's decision cannot change the past.</div>
+    <div class="card gold"><h3>Opportunity cost</h3>The benefit given up by using a resource (equipment, money, people) in one activity instead of the next-best one.</div>
+    <div class="card sky"><h3>Direct cost</h3>Can be traced to a specific product or service: direct labour, materials, fuel, power.</div>
+    <div class="card sky"><h3>Indirect cost (overhead)</h3>Cannot be traced to one product: depreciation, supervision, security, maintenance, administration.</div>
+  </div>
+  <p class="small muted" style="margin-top:18px">💡 Quick test: <i>"If we stopped making this product tomorrow, would this cost disappear?"</i> If yes → direct.</p>
+</section>
+
+<section class="slide" data-title="First cost and AOC components">
+  <h2>What goes into an estimate?</h2>
+  <div class="cols">
+    <div class="card"><h3>First cost component, P</h3>
+      <ul class="small"><li>Equipment cost</li><li>Delivery charges</li><li>Installation cost</li><li>Insurance coverage</li><li>Initial training of personnel</li></ul>
+      <p class="xsmall muted">Equipment + delivery = <b>delivered-equipment cost</b>; adding installation gives <b>installed-equipment cost</b>.</p></div>
+    <div class="card"><h3>Annual operating cost, AOC</h3>
+      <ul class="small"><li>Direct labour for operating personnel</li><li>Direct materials</li><li>Maintenance (daily, periodic, repairs)</li><li>Rework and rebuild</li></ul>
+      <p class="xsmall muted">AOC is part of the equivalent annual cost A.</p></div>
+  </div>
+  <p class="small" style="margin-top:16px">Some elements (equipment price) can be quoted precisely; others (maintenance) are much harder. For a whole system there may be <b>hundreds</b> of elements → prioritise the estimating effort.</p>
+</section>
+
+<section class="slide" id="bu_td" data-title="Bottom-up vs top-down (animated)">
+  <h2>Two estimating approaches <span class="tag">ANIMATION</span></h2>
+  <div class="cols c64">
+    <svg id="butd_svg" width="720" height="470"></svg>
+    <div>
+      <div class="card sky small"><b>Bottom-up</b>: cost elements are the <i>inputs</i>; the required price is the <i>output</i>. Works when competition is not the main driver of price.</div>
+      <div class="card gold small" style="margin-top:12px"><b>Top-down (design-to-cost)</b>: the competitive price is the <i>input</i>; the allowed cost per component is the <i>output</i>. Drives innovation and value engineering.</div>
+      <div style="margin-top:14px"><button class="btn" onclick="BUTD.play('bu')">▶ Bottom-up</button> <button class="btn ghost" onclick="BUTD.play('td')">▶ Top-down</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Total cost = FC + VC (DK example)">
+  <h2>Example: DK's charter bus trip</h2>
+  <div class="cols c64">
+    <div>
+      <p>An entrepreneur, DK, plans to charter a bus from his hometown to an event in a larger city, providing transport, event tickets and refreshments. He sorts the expected expenses into fixed and variable.</p>
+      <div class="formula">TC = FC + VC · x</div>
+    </div>
+    <div>
+      <table class="t"><tr><th>Fixed costs</th><th class="n">$</th></tr>
+        <tr><td>Bus rental</td><td class="n">80</td></tr><tr><td>Gas</td><td class="n">75</td></tr><tr><td>Other fuels</td><td class="n">20</td></tr><tr><td>Bus driver</td><td class="n">50</td></tr><tr class="tot"><td>Total FC</td><td class="n">225</td></tr></table>
+      <table class="t" style="margin-top:12px"><tr><th>Variable cost / person</th><th class="n">$</th></tr>
+        <tr><td>Event ticket</td><td class="n">12.50</td></tr><tr><td>Refreshments</td><td class="n">7.50</td></tr><tr class="tot"><td>Total VC</td><td class="n">20.00</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="dk_be" data-title="Breakeven chart (interactive)">
+  <h2>Cost, revenue &amp; breakeven <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c64">
+    <svg id="be_svg" width="720" height="470"></svg>
+    <div>
+      <div class="widget">
+        <div class="ctrl"><label>Price / person</label><input type="range" id="be_p" min="22" max="60" step="1" value="35"><output id="be_p_o"></output></div>
+        <div class="ctrl"><label>Fixed cost</label><input type="range" id="be_f" min="100" max="500" step="5" value="225"><output id="be_f_o"></output></div>
+        <div class="ctrl"><label>Variable / person</label><input type="range" id="be_v" min="10" max="30" step="0.5" value="20"><output id="be_v_o"></output></div>
+        <div class="ctrl"><label>Passengers</label><input type="range" id="be_n" min="0" max="30" step="1" value="25"><output id="be_n_o"></output></div>
+      </div>
+      <div class="kpi" style="margin-top:14px"><div>Breakeven<b id="be_q"></b></div><div>Profit at N<b id="be_pr"></b></div></div>
+      <p class="xsmall muted" style="margin-top:10px">Breakeven: Q<sub>BE</sub> = FC / (price − VC)</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Recurring, nonrecurring, cash, book">
+  <h2>Timing and accounting view of costs</h2>
+  <div class="cols">
+    <div>
+      <div class="card"><h3>Recurring</h3>Known, anticipated and occurring at regular intervals — e.g. annual operation &amp; maintenance.</div>
+      <div class="card" style="margin-top:14px"><h3>Nonrecurring</h3>Occur at irregular intervals, harder to budget — e.g. installing a new machine and modifying the facility for it.</div>
+    </div>
+    <div>
+      <div class="card sky"><h3>Cash cost</h3>Money actually moves from one pocket to another — paying for dinner, a monthly car instalment.</div>
+      <div class="card sky" style="margin-top:14px"><h3>Book cost</h3>Effects of past decisions recorded in the accounting books (e.g. depreciation). Not a cash flow → <b>not</b> included directly in engineering economic analysis.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" id="lcc" data-title="Life-cycle costing (animated)">
+  <h2>Life-cycle costing <span class="tag">ANIMATION</span></h2>
+  <p class="small">Design products, goods and services with full recognition of the costs over <b>every phase</b> of their life. Most life-cycle cost is <b>committed</b> early, long before it is <b>incurred</b>.</p>
+  <svg id="lcc_svg" width="1150" height="420"></svg>
+  <div style="text-align:right"><button class="btn" onclick="Hooks.lcc()">↻ Replay</button></div>
+</section>
+
+<section class="slide section" data-title="Part 2 · Cost estimation"><div class="num">02</div><h2>Cost Estimation</h2><p>Engineering economy looks at the future consequences of today's decisions — and the future must be estimated.</p></section>
+
+<section class="slide" data-title="Why is estimating hard?">
+  <h2>Why is estimating so difficult?</h2>
+  <div class="cols">
+    <div class="card"><h3>Sources of difficulty</h3><ul><li>First-time experience (one-of-a-kind)</li><li>No local or global historical cost data</li><li>Relying on "close cousins" — similar but not identical projects</li><li>Human errors &amp; biases (optimism!)</li><li>The one-size-fits-all obstacle</li><li>The process hurdle</li></ul></div>
+    <div class="card gold"><h3>Consequences of bad estimates</h3><ul><li>Project margins shrink severely</li><li>Numerous delays</li><li>Client satisfaction falls</li><li>Wrong project gets selected</li></ul></div>
+  </div>
+</section>
+
+<section class="slide" id="acc" data-title="Accuracy vs effort (interactive)">
+  <h2>Accuracy grows with effort <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c64">
+    <svg id="acc_svg" width="720" height="470"></svg>
+    <div>
+      <p class="small">Click an estimate class to see the range of a <b>$1,000,000</b> point estimate:</p>
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn" onclick="ACC.show(0)">Rough (order of magnitude)  −30% … +60%</button>
+        <button class="btn" onclick="ACC.show(1)">Semi-detailed (budget)  −15% … +20%</button>
+        <button class="btn" onclick="ACC.show(2)">Detailed (bid)  −3% … +5%</button>
+      </div>
+      <svg id="acc_band" width="440" height="120" style="margin-top:14px"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Estimate classes">
+  <h2>Three classes of estimate</h2>
+  <table class="t" style="font-size:22px">
+    <tr><th>Class</th><th>Used for</th><th>Based on</th><th class="n">Accuracy</th></tr>
+    <tr><td><b>Rough</b> (order of magnitude)</td><td>Early planning, feasibility screening</td><td>Back-of-the-envelope numbers, little detail, minimum resources</td><td class="n">−30% to +60%</td></tr>
+    <tr><td><b>Semi-detailed</b></td><td>Budgeting at conceptual / preliminary design</td><td>More detail; additional time and resources</td><td class="n">−15% to +20%</td></tr>
+    <tr><td><b>Detailed</b></td><td>Detailed design and contract bidding</td><td>Quantitative models, blueprints, spec sheets, vendor quotes</td><td class="n">−3% to +5%</td></tr>
+  </table>
+  <p class="small muted" style="margin-top:18px">Rule of thumb: the estimate must be good enough for the decision it supports — no better (it costs money), no worse (it costs more money).</p>
+</section>
+
+<section class="slide" id="unit" data-title="Per-unit model">
+  <h2>Per-unit (unit) model</h2>
+  <div class="cols c64">
+    <div>
+      <div class="formula">C<sub>T</sub> = u × N</div>
+      <p class="small" style="margin-top:10px">Total cost = per-unit cost factor <i>u</i> × number of units <i>N</i>. Simple and ideal for rough, order-of-magnitude estimates.</p>
+      <table class="t"><tr><th>Typical unit factors (US)</th><th class="n">u</th></tr>
+        <tr><td>Operating an automobile</td><td class="n">$0.52 / mile</td></tr>
+        <tr><td>Burying fibre cable (suburban)</td><td class="n">$30,000 / mile</td></tr>
+        <tr><td>Parking space in a garage</td><td class="n">$4,500 / space</td></tr>
+        <tr><td>Interstate highway</td><td class="n">$6.2 M / mile</td></tr>
+        <tr><td>House construction</td><td class="n">$225 / ft²</td></tr></table>
+    </div>
+    <div class="widget">
+      <h3>Quick calculator</h3>
+      <div class="ctrl"><label style="min-width:110px">u ($/ft²)</label><input type="range" id="un_u" min="100" max="400" step="5" value="225"><output id="un_u_o"></output></div>
+      <div class="ctrl"><label style="min-width:110px">N (ft²)</label><input type="range" id="un_n" min="500" max="5000" step="50" value="2000"><output id="un_n_o"></output></div>
+      <div class="kpi" style="margin-top:12px"><div>C<sub>T</sub><b id="un_ct"></b></div></div>
+      <svg id="un_svg" width="420" height="150" style="margin-top:8px"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Cost indexes">
+  <h2>Cost indexes</h2>
+  <div class="cols">
+    <div>
+      <p class="small">Dimensionless numbers that track how prices of an item (labour, materials) or a group of items have changed over time. Use the ratio to bring an old cost up to date:</p>
+      <div class="formula">C<sub>t</sub> = C<sub>0</sub> <span class="frac"><span>I<sub>t</sub></span><span>I<sub>0</sub></span></span></div>
+      <p class="xsmall" style="margin-top:10px">C<sub>t</sub> = estimated cost at present time t · C<sub>0</sub> = cost at earlier time t<sub>0</sub><br>I<sub>t</sub>, I<sub>0</sub> = index values at t and t<sub>0</sub></p>
+    </div>
+    <table class="t xsmall compact"><tr><th>Index</th><th>Source</th></tr>
+      <tr><td>Consumer prices (CPI), producer prices</td><td>US Bureau of Labor Statistics</td></tr>
+      <tr><td>Chemical plant (CE) overall: equipment, labour, buildings, engineering</td><td>Chemical Engineering</td></tr>
+      <tr><td>ENR construction, building, common &amp; skilled labour, materials</td><td>Engineering News-Record</td></tr>
+      <tr><td>EPA treatment-plant indexes</td><td>Environmental Protection Agency</td></tr>
+      <tr><td>Marshall &amp; Swift (M&amp;S) equipment</td><td>Marshall &amp; Swift</td></tr>
+      <tr><td>Output per worker-hour by industry</td><td>US Department of Labor</td></tr>
+      <tr><td>TÜİK producer / construction cost indexes (Türkiye)</td><td>TÜİK</td></tr></table>
+  </div>
+</section>
+
+<section class="slide" id="idx" data-title="Cost index updater (interactive)">
+  <h2>Updating a cost with an index <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c46">
+    <div class="widget">
+      <div class="ctrl"><label style="min-width:130px">Index</label><select id="ix_t" style="font-size:20px;flex:1"><option value="0">CE Plant</option><option value="1" selected>ENR Construction</option><option value="2">M&amp;S Equipment</option></select></div>
+      <div class="ctrl"><label style="min-width:130px">Base year t₀</label><input type="range" id="ix_a" min="1995" max="2010" value="1998"><output id="ix_a_o"></output></div>
+      <div class="ctrl"><label style="min-width:130px">Target year t</label><input type="range" id="ix_b" min="1995" max="2010" value="2010"><output id="ix_b_o"></output></div>
+      <div class="ctrl"><label style="min-width:130px">Cost C₀</label><input type="range" id="ix_c" min="10000" max="1000000" step="10000" value="500000"><output id="ix_c_o"></output></div>
+      <div class="formula" id="ix_eq" style="font-size:24px;margin-top:10px"></div>
+    </div>
+    <svg id="ix_svg" width="660" height="460"></svg>
+  </div>
+  <p class="footer-src">Index values: Blank &amp; Tarquin, Table 15-3 (2010 = mid-year).</p>
+</section>
+
+<section class="slide" id="seg" data-title="Segmenting model (animated)">
+  <h2>Segmenting model — "divide and conquer" <span class="tag">ANIMATION</span></h2>
+  <div class="cols c46">
+    <div>
+      <ul class="small"><li>Break the estimate into components</li><li>Estimate at the lower level, where items are easier to understand</li><li>Add the pieces back together</li><li>Works for any accuracy level</li></ul>
+      <p class="xsmall muted">Example: unit material cost of a lawn mower, grouped into four subsystems.</p>
+      <button class="btn" onclick="Hooks.seg()">↻ Re-assemble</button>
+    </div>
+    <svg id="seg_svg" width="740" height="470"></svg>
+  </div>
+</section>
+
+<section class="slide" id="pws" data-title="Power-sizing model (interactive)">
+  <h2>Power-sizing (cost-capacity) model <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c46">
+    <div>
+      <div class="formula">C<sub>2</sub> = C<sub>1</sub> <span style="font-size:1.3em">(</span><span class="frac"><span>Q<sub>2</sub></span><span>Q<sub>1</sub></span></span><span style="font-size:1.3em">)</span><sup>x</sup></div>
+      <ul class="xsmall" style="margin-top:12px"><li><b>x &lt; 1</b>: economies of scale — bigger is cheaper per unit</li><li><b>x = 1</b>: linear cost relationship</li><li><b>x &gt; 1</b>: diseconomies of scale</li></ul>
+      <div class="widget">
+        <div class="ctrl"><label style="min-width:120px">Exponent x</label><input type="range" id="pw_x" min="0.1" max="1.4" step="0.01" value="0.6"><output id="pw_x_o"></output></div>
+        <div class="ctrl"><label style="min-width:120px">Q₂ / Q₁</label><input type="range" id="pw_q" min="0.25" max="5" step="0.05" value="2"><output id="pw_q_o"></output></div>
+        <div class="kpi"><div>C₂ (C₁ = $100k)<b id="pw_c2"></b></div><div>Cost per capacity<b id="pw_cu"></b></div></div>
+      </div>
+    </div>
+    <svg id="pw_svg" width="700" height="480"></svg>
+  </div>
+</section>
+
+<section class="slide" data-title="Exponent table">
+  <h2>Sample cost-capacity exponents</h2>
+  <div class="cols">
+    <table class="t xsmall compact nwt"><tr><th>Component / plant</th><th>Size range</th><th class="n">x</th></tr>
+      <tr><td>Activated sludge plant</td><td>1–100 MGD</td><td class="n">0.84</td></tr>
+      <tr><td>Aerobic digester</td><td>0.2–40 MGD</td><td class="n">0.14</td></tr>
+      <tr><td>Blower</td><td>1000–7000 ft³/min</td><td class="n">0.46</td></tr>
+      <tr><td>Centrifuge</td><td>40–60 in</td><td class="n">0.71</td></tr>
+      <tr><td>Chlorine plant</td><td>3000–350,000 t/yr</td><td class="n">0.44</td></tr>
+      <tr><td>Clarifier</td><td>0.1–100 MGD</td><td class="n">0.98</td></tr>
+      <tr><td>Compressor, reciprocating</td><td>5–300 hp</td><td class="n">0.90</td></tr>
+      <tr><td>Compressor</td><td>200–2100 hp</td><td class="n">0.32</td></tr>
+      <tr><td>Cyclone separator</td><td>20–8000 ft³/min</td><td class="n">0.64</td></tr>
+      <tr><td>Dryer</td><td>15–400 ft²</td><td class="n">0.71</td></tr></table>
+    <table class="t xsmall compact nwt"><tr><th>Component / plant</th><th>Size range</th><th class="n">x</th></tr>
+      <tr><td>Filter, sand</td><td>0.5–200 MGD</td><td class="n">0.82</td></tr>
+      <tr><td>Heat exchanger</td><td>500–3000 ft²</td><td class="n">0.55</td></tr>
+      <tr><td>Hydrogen plant</td><td>500–20,000 scfd</td><td class="n">0.56</td></tr>
+      <tr><td>Laboratory</td><td>0.05–50 MGD</td><td class="n">1.02</td></tr>
+      <tr><td>Lagoon, aerated</td><td>0.05–20 MGD</td><td class="n">1.13</td></tr>
+      <tr><td>Pump, centrifugal</td><td>10–200 hp</td><td class="n">0.69</td></tr>
+      <tr><td>Reactor</td><td>50–4000 gal</td><td class="n">0.74</td></tr>
+      <tr><td>Sludge drying beds</td><td>0.04–5 MGD</td><td class="n">1.35</td></tr>
+      <tr><td>Stabilization pond</td><td>0.01–0.2 MGD</td><td class="n">0.14</td></tr>
+      <tr><td>Tank, stainless</td><td>100–2000 gal</td><td class="n">0.67</td></tr></table>
+  </div>
+  <p class="footer-src">MGD = million gallons per day · hp = horsepower · scfd = standard cubic feet per day · Source: Blank &amp; Tarquin, Table 15-6.</p>
+</section>
+
+<section class="slide" data-title="Combining index + capacity">
+  <h2>Combining size and time adjustments</h2>
+  <p>When both the <b>capacity</b> and the <b>date</b> differ, apply the cost-capacity ratio and the cost-index ratio together:</p>
+  <div class="formula" style="font-size:38px;margin:20px 0">C<sub>2</sub> = C<sub>1</sub> <span style="font-size:1.3em">(</span><span class="frac"><span>Q<sub>2</sub></span><span>Q<sub>1</sub></span></span><span style="font-size:1.3em">)</span><sup>x</sup> <span style="font-size:1.3em">(</span><span class="frac"><span>I<sub>t</sub></span><span>I<sub>0</sub></span></span><span style="font-size:1.3em">)</span></div>
+  <div class="cols3 anim-in">
+    <div class="card sky"><b>Step 1</b><br>Scale the old cost to the new size with exponent x.</div>
+    <div class="card sky"><b>Step 2</b><br>Move it from year t₀ to year t with the index ratio.</div>
+    <div class="card sky"><b>Step 3</b><br>Check that Q₂ lies inside the size range of the exponent.</div>
+  </div>
+</section>
+
+<section class="slide section" data-title="Part 3 · Cost analysis"><div class="num">03</div><h2>Cost Analysis</h2><p>Is the project financially feasible — or should we pursue another one?</p></section>
+
+<section class="slide" data-title="Ways to analyse cost">
+  <h2>Ways to analyse cost</h2>
+  <div class="cols3 anim-in">
+    <div class="card"><h3>Estimates</h3>Forecast costs for a new product or service, then check them against actual data.</div>
+    <div class="card"><h3>Life-cycle cost analysis</h3>Expected total cost of owning an asset over its life — ideal for a warehouse, a machine, a key hire.</div>
+    <div class="card"><h3>Cost-benefit analysis</h3>Compares a decision's benefits with its costs, incl. ROI and payback.</div>
+  </div>
+  <div class="cols" style="margin-top:20px">
+    <div class="card sky"><b>Cost-effectiveness analysis (CEA)</b> compares the costs of alternative ways of producing the <i>same or similar</i> outputs. Challenge: finding alternatives measured in the same units of effectiveness.</div>
+    <div class="card gold"><b>Cost-benefit analysis (CBA)</b> puts as many costs and benefits as possible into money, including items with no market price. Challenge: how to monetise benefits.</div>
+  </div>
+</section>
+
+<section class="slide" data-title="CBA vs CEA vs CUA">
+  <h2>CBA vs CEA vs CUA</h2>
+  <table class="t xsmall">
+    <tr><th></th><th>Cost-benefit (CBA)</th><th>Cost-effectiveness (CEA)</th><th>Cost-utility (CUA)</th></tr>
+    <tr><td><b>What it does</b></td><td>Finds which alternative with the same or different objectives gives the greatest benefit</td><td>Finds which alternative gives the most outcome per cost, or the least cost for a given outcome</td><td>Compares cost-effectiveness across different interventions using a common utility metric</td></tr>
+    <tr><td><b>Measured as</b></td><td>Costs and benefits in money: net benefit, B/C ratio</td><td>Costs in money; effect in natural units → cost per unit of outcome</td><td>Utility, e.g. quality-adjusted life years (QALY), DALY</td></tr>
+    <tr><td><b>Strengths</b></td><td>Easy for staff, boards and funders to understand; shows if benefits exceed cost</td><td>Shows results by real-world impact; good when benefits are hard to monetise</td><td>Allows comparison of very different programmes</td></tr>
+    <tr><td><b>Challenges</b></td><td>Assumes all benefits can be monetised; can be costly</td><td>May exclude other benefits; outcomes must match</td><td>Complicated; needs judgement on QALY gains</td></tr>
+    <tr><td><b>Example</b></td><td>Treating depression in 36 countries: ≈$147 bn cost vs ≈$310 bn benefit → B/C ≈ 2–5.7</td><td>Reminder letters to raise cancer screening: $28.93 per extra screening</td><td>Community exercise programme: ≈$1,374–1,452 per QALY gained</td></tr>
+  </table>
+</section>
+
+<section class="slide" id="abc" data-title="Activity-based costing (interactive)">
+  <h2>Activity-Based Costing (ABC) <span class="tag">INTERACTIVE</span></h2>
+  <div class="cols c46">
+    <div>
+      <p class="xsmall"><b>Cost centres</b> receive the allocated overhead · <b>Activities</b> (purchasing, QC, IT, maintenance) generate it · <b>Cost drivers</b> (number of orders, set-ups, inspections) drive its consumption.</p>
+      <ol class="xsmall"><li>Identify each activity and its total cost</li><li>Identify cost drivers and their usage volumes</li><li>Compute the rate for each activity</li><li>Allocate indirect cost to cost centres</li></ol>
+      <div class="formula" style="font-size:24px">ABC rate = <span class="frac"><span>total cost of activity</span><span>total volume of cost driver</span></span></div>
+    </div>
+    <div class="widget">
+      <p class="xsmall" style="margin:0 0 6px"><b>Activity: quality inspections</b> — total cost $60,000. Drag the inspection counts:</p>
+      <div class="ctrl"><label style="min-width:150px">Line A</label><input type="range" id="ab_a" min="0" max="600" step="10" value="150"><output id="ab_a_o"></output></div>
+      <div class="ctrl"><label style="min-width:150px">Line B</label><input type="range" id="ab_b" min="0" max="600" step="10" value="300"><output id="ab_b_o"></output></div>
+      <div class="ctrl"><label style="min-width:150px">Line C</label><input type="range" id="ab_c" min="0" max="600" step="10" value="50"><output id="ab_c_o"></output></div>
+      <div class="kpi"><div>Rate<b id="ab_r"></b></div></div>
+      <svg id="ab_svg" width="560" height="170"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Allocation bases">
+  <h2>Typical indirect-cost allocation bases</h2>
+  <table class="t" style="font-size:23px">
+    <tr><th>Cost category</th><th>Possible allocation basis</th></tr>
+    <tr><td>Taxes</td><td>Space occupied</td></tr><tr><td>Heat, light</td><td>Space, usage, number of outlets</td></tr>
+    <tr><td>Power</td><td>Space, direct labour hours, horsepower-hours, machine hours</td></tr>
+    <tr><td>Receiving, purchasing</td><td>Cost of materials, number of orders, number of items</td></tr>
+    <tr><td>Personnel, machine shop</td><td>Direct labour hours, direct labour cost</td></tr>
+    <tr><td>Building maintenance</td><td>Space occupied, direct labour cost</td></tr>
+    <tr><td>Software</td><td>Number of accesses</td></tr><tr><td>Quality control</td><td>Number of inspections</td></tr>
+  </table>
+</section>
+
+<section class="slide" data-title="Ethical concerns">
+  <h2>Ethical concerns in estimating</h2>
+  <div class="cols c64">
+    <div class="anim-in">
+      <div class="card" style="margin-bottom:12px">✅ Base estimates on sound information gathered over a range of situations representative of the current one.</div>
+      <div class="card" style="margin-bottom:12px">✅ Use accepted theory and techniques — statistical sampling, budget elements, drawing conclusions — in proposals and recommendations.</div>
+      <div class="card">✅ As a consultant or contractor, keep personal and working relationships separate when making estimates and delivering documentation.</div>
+    </div>
+    <div class="card gold"><h3>Red flags</h3><ul class="small"><li>"Low-balling" a bid to win, planning to recover via change orders</li><li>Padding estimates to hide inefficiency</li><li>Ignoring known risks because the client wants a lower number</li><li>Conflicts of interest with suppliers</li></ul></div>
+  </div>
+</section>
+
+<section class="slide section" data-title="Part 4 · Solved problems"><div class="num">04</div><h2>Solved Problems</h2><p>Press → to reveal each solution step. Press A to reveal all.</p></section>
+
+<section class="slide" data-title="Problem 1 · Breakeven (DK)">
+  <h2>Problem 1 · Breakeven for the bus trip</h2>
+  <div class="cols">
+    <div><div class="problem">DK's fixed costs are $225 and variable costs $20 per person (previous slides). He charges <b>$35 per person</b>.<br>(a) Write the total-cost expression. (b) How many passengers are needed to break even? (c) What is his profit with 25 passengers?<span class="src">Course example, extended</span></div></div>
+    <div class="solution">
+      <div class="step"><span class="sn">Step 1</span> TC = 225 + 20x &nbsp; (x = passengers)</div>
+      <div class="step"><span class="sn">Step 2</span> Revenue R = 35x. Breakeven when R = TC:<br>35x = 225 + 20x → 15x = 225</div>
+      <div class="step"><span class="sn">Step 3</span> x<sub>BE</sub> = 225 / 15 = <b>15 passengers</b></div>
+      <div class="step"><span class="sn">Step 4</span> Profit(25) = 35(25) − [225 + 20(25)] = 875 − 725</div>
+      <div class="step answer">Profit with 25 passengers = <b>$150</b>; below 15 passengers DK loses money.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 2 · Unit method (Justin)">
+  <h2>Problem 2 · Unit-method estimate</h2>
+  <div class="cols c46">
+    <div class="problem small">Justin, an ME at Dynamic Castings, must make a preliminary estimate (±20% acceptable) of the cost to manufacture 1500 sections of high-pressure gas pipe by centrifugal casting.<br>Materials: 3000 t at $45.90/t · Machinery &amp; tooling: 1500 h at $120/h · Casting &amp; treating labour: 3000 h at $55/h · Finishing &amp; shipping: 1200 h at $45/h · Indirect labour: 400 h at $75/h<span class="src">Course example (Blank &amp; Tarquin, Ex. 15.2)</span></div>
+    <div class="solution">
+      <div class="step"><span class="sn">Step 1</span> Apply C<sub>T</sub> = u × N to each resource.</div>
+      <div class="step"><table class="t xsmall"><tr><th>Resource</th><th class="n">N</th><th class="n">u</th><th class="n">u × N</th></tr>
+        <tr><td>Materials</td><td class="n">3000 t</td><td class="n">45.90</td><td class="n">137,700</td></tr>
+        <tr><td>Machinery, tooling</td><td class="n">1500 h</td><td class="n">120</td><td class="n">180,000</td></tr>
+        <tr><td>Labour, casting</td><td class="n">3000 h</td><td class="n">55</td><td class="n">165,000</td></tr>
+        <tr><td>Labour, finishing</td><td class="n">1200 h</td><td class="n">45</td><td class="n">54,000</td></tr>
+        <tr><td>Labour, indirect</td><td class="n">400 h</td><td class="n">75</td><td class="n">30,000</td></tr></table></div>
+      <div class="step"><span class="sn">Step 2</span> Sum: 137,700 + 180,000 + 165,000 + 54,000 + 30,000</div>
+      <div class="step answer">C<sub>T</sub> = <b>$566,700</b> (≈ $378 per section); ±20% band: $453,360 – $680,040</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 3 · Cost index (ENR)">
+  <h2>Problem 3 · Updating with a cost index</h2>
+  <div class="cols">
+    <div class="problem">An engineer needs the skilled-labour cost for a major construction project. A project of similar complexity and size was completed 5 years ago with a skilled-labour cost of <b>$360,000</b>. The ENR skilled-labour index was <b>3496</b> then and is <b>5127</b> now. Estimate today's skilled-labour cost.<span class="src">Course example (Blank &amp; Tarquin, Ex. 15.3)</span></div>
+    <div class="solution">
+      <div class="step"><span class="sn">Step 1</span> Identify: C<sub>0</sub> = 360,000; I<sub>0</sub> = 3496; I<sub>t</sub> = 5127</div>
+      <div class="step"><span class="sn">Step 2</span> C<sub>t</sub> = C<sub>0</sub>(I<sub>t</sub>/I<sub>0</sub>) = 360,000 × (5127 / 3496)</div>
+      <div class="step"><span class="sn">Step 3</span> Index ratio = 1.4665 → labour cost rose ≈ 46.7% in 5 years</div>
+      <div class="step answer">C<sub>t</sub> ≈ <b>$527,952</b></div>
+      <div class="step small muted">Check: implied annual escalation = 1.4665<sup>1/5</sup> − 1 ≈ 7.96% per year.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 4 · Capacity + index (digester)">
+  <h2>Problem 4 · Power-sizing + cost index</h2>
+  <div class="cols">
+    <div class="problem">An aerobic digester for 0.5 MGD cost <b>$1.7 million</b> in 2010. Estimate today's cost of a <b>2.0 MGD</b> digester. Exponent for 0.2–40 MGD is <b>0.14</b>; the cost index has risen from <b>131</b> (2010) to <b>225</b> (now).<span class="src">Course example (Blank &amp; Tarquin, Ex. 15.5)</span></div>
+    <div class="solution">
+      <div class="step"><span class="sn">Step 1</span> 2.0 MGD is inside 0.2–40 MGD → x = 0.14 valid.</div>
+      <div class="step"><span class="sn">Step 2</span> Size ratio: (2.0/0.5)<sup>0.14</sup> = 4<sup>0.14</sup> = 1.2142</div>
+      <div class="step"><span class="sn">Step 3</span> Time ratio: 225/131 = 1.7176</div>
+      <div class="step"><span class="sn">Step 4</span> C<sub>2</sub> = 1,700,000 × 1.2142 × 1.7176</div>
+      <div class="step answer">C<sub>2</sub> ≈ <b>$3.545 million</b> — 4× the capacity for only 1.21× the cost (strong economies of scale).</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 5 · Compressor sizing">
+  <h2>Problem 5 · Scaling a compressor</h2>
+  <div class="cols">
+    <div class="problem">A 250-hp compressor cost <b>$14,000</b>. Estimate the cost of a <b>600-hp</b> compressor of the same type using Table 15-6.<span class="src">Similar to Blank &amp; Tarquin, Prob. 15.32</span></div>
+    <div class="solution">
+      <div class="step"><span class="sn">Step 1</span> Table 15-6, compressor (200–2100 hp): x = 0.32</div>
+      <div class="step"><span class="sn">Step 2</span> C<sub>2</sub> = 14,000 (600/250)<sup>0.32</sup></div>
+      <div class="step"><span class="sn">Step 3</span> (2.4)<sup>0.32</sup> = e<sup>0.32·ln 2.4</sup> = 1.3233</div>
+      <div class="step answer">C<sub>2</sub> ≈ <b>$18,527</b></div>
+      <div class="step small muted">A linear estimate would have given 14,000 × 2.4 = $33,600 — an 81% overestimate.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 6 · Find the exponent">
+  <h2>Problem 6 · Back-calculating the exponent</h2>
+  <div class="cols">
+    <div class="problem">A plant producing 6,000 units/year cost <b>$550,000</b>. A similar plant of <b>100,000</b> units/year cost <b>$3,000,000</b>. Find the cost-capacity exponent and comment on scale effects.<span class="src">Similar to Blank &amp; Tarquin, Prob. 15.33</span></div>
+    <div class="solution">
+      <div class="step"><span class="sn">Step 1</span> 3,000,000 = 550,000 (100,000 / 6,000)<sup>x</sup></div>
+      <div class="step"><span class="sn">Step 2</span> 5.4545 = (16.667)<sup>x</sup></div>
+      <div class="step"><span class="sn">Step 3</span> Take logs: x = log 5.4545 / log 16.667 = 0.7367 / 1.2218</div>
+      <div class="step answer">x ≈ <b>0.60</b> → x &lt; 1, economies of scale (the classic "six-tenths rule").</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 7 · Segmenting">
+  <h2>Problem 7 · Segmenting estimate</h2>
+  <div class="cols c46">
+    <div class="problem small">Estimate the unit material cost of a lawn mower from its component estimates ($):<br>
+      <b>Chassis</b>: deck 7.40, wheels 10.20, axles 4.85<br><b>Drive train</b>: engine 38.50, starter 5.90, transmission 5.45, drive disc 10.00, clutch 5.15, belts 7.70<br>
+      <b>Controls</b>: handle 3.85, engine linkage 8.55, blade linkage 4.70, speed control 21.50, drive control 6.70, cutting height 7.40<br>
+      <b>Cutting system</b>: blade 10.80, side chute 7.05, grass bag 7.75<span class="src">Data: Blank &amp; Tarquin, Fig. 15-4</span></div>
+    <div class="solution">
+      <div class="step"><span class="sn">Step 1</span> Chassis = 7.40 + 10.20 + 4.85 = 22.45</div>
+      <div class="step"><span class="sn">Step 2</span> Drive train = 38.50 + 5.90 + 5.45 + 10.00 + 5.15 + 7.70 = 72.70</div>
+      <div class="step"><span class="sn">Step 3</span> Controls = 3.85 + 8.55 + 4.70 + 21.50 + 6.70 + 7.40 = 52.70</div>
+      <div class="step"><span class="sn">Step 4</span> Cutting = 10.80 + 7.05 + 7.75 = 25.60</div>
+      <div class="step answer">Unit material cost = <b>$173.45</b>; the drive train (42%) is the item to watch.</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 8 · Indirect cost allocation">
+  <h2>Problem 8 · Allocating indirect cost</h2>
+  <div class="cols">
+    <div class="problem">A plant must allocate <b>$36,000</b> of indirect cost to three departments using direct labour hours: A = 2,000 h, B = 8,000 h, C = 5,000 h. Find the IDC rate and each department's allocation.<span class="src">Similar to Blank &amp; Tarquin, Prob. 15.46</span></div>
+    <div class="solution">
+      <div class="step"><span class="sn">Step 1</span> Total basis = 2,000 + 8,000 + 5,000 = 15,000 h</div>
+      <div class="step"><span class="sn">Step 2</span> Rate = 36,000 / 15,000 = <b>$2.40 per labour hour</b></div>
+      <div class="step"><span class="sn">Step 3</span> A: 2,000 × 2.40 = $4,800 · B: 8,000 × 2.40 = $19,200 · C: 5,000 × 2.40 = $12,000</div>
+      <div class="step answer">Check: 4,800 + 19,200 + 12,000 = <b>$36,000</b> ✔ fully allocated</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Problem 9 · Per-unit house estimate">
+  <h2>Problem 9 · Per-unit estimate for a house</h2>
+  <div class="cols">
+    <div class="problem">Estimate the cost of a new home: lot of 100 ft × 150 ft at <b>$2.50/ft²</b>; house footprint 50 ft × 46 ft of which <b>75%</b> is livable, built at <b>$125/ft²</b> of livable area; furnishings for 6 rooms at <b>$3,000</b> per room.<span class="src">Similar to Blank &amp; Tarquin, Prob. 15.12</span></div>
+    <div class="solution">
+      <div class="step"><span class="sn">Step 1</span> Land: (100 × 150)(2.50) = $37,500</div>
+      <div class="step"><span class="sn">Step 2</span> Livable area = (50 × 46)(0.75) = 1,725 ft² → 1,725 × 125 = $215,625</div>
+      <div class="step"><span class="sn">Step 3</span> Furnishings: 6 × 3,000 = $18,000</div>
+      <div class="step answer">Total ≈ <b>$271,125</b> (a rough, order-of-magnitude estimate)</div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-title="Summary">
+  <h2>Key formulas — one page</h2>
+  <div class="cols anim-in">
+    <div class="card"><b>Total cost</b>: TC = FC + VC·x<br><b>Breakeven</b>: Q<sub>BE</sub> = FC / (p − v)</div>
+    <div class="card"><b>Unit model</b>: C<sub>T</sub> = u × N</div>
+    <div class="card"><b>Cost index</b>: C<sub>t</sub> = C<sub>0</sub>(I<sub>t</sub>/I<sub>0</sub>)</div>
+    <div class="card"><b>Power-sizing</b>: C<sub>2</sub> = C<sub>1</sub>(Q<sub>2</sub>/Q<sub>1</sub>)<sup>x</sup></div>
+    <div class="card"><b>Combined</b>: C<sub>2</sub> = C<sub>1</sub>(Q<sub>2</sub>/Q<sub>1</sub>)<sup>x</sup>(I<sub>t</sub>/I<sub>0</sub>)</div>
+    <div class="card"><b>ABC / IDC rate</b> = activity cost ÷ driver volume</div>
+  </div>
+  <p class="small muted" style="margin-top:18px">Next week: Entrepreneurship — turning a feasible cost structure into a business.</p>
+</section>
+
+
+</div>
+<nav class="toc"></nav>
+<div class="bar"><button id="bToc" title="Menu (M)">☰</button><button id="bPrev" title="Previous">◀</button><button id="bNext" title="Next">▶</button>
+<span id="num"></span><span class="ttl" id="ttl"></span><button id="bAll" title="Reveal all steps (A)">Reveal steps</button><button id="bFs" title="Fullscreen (F)">⛶</button></div>
+<script>/* Minimal slide engine: scaling stage, keyboard/touch nav, step fragments, TOC, slide hooks */
+(function(){
+  const deck=document.querySelector('.deck');
+  const slides=[...deck.querySelectorAll(':scope > .slide')];
+  const bar=document.querySelector('.bar'), prog=document.querySelector('.progress');
+  const num=document.getElementById('num'), ttl=document.getElementById('ttl'), toc=document.querySelector('.toc');
+  let cur=0;
+  window.Hooks=window.Hooks||{};
+  function fit(){const s=Math.min(innerWidth/1280,(innerHeight-46)/720);deck.style.transform=`translate(-50%,calc(-50% - 23px)) scale(${s})`;}
+  addEventListener('resize',fit);fit();
+  document.querySelectorAll('.slide svg[width][height]').forEach(v=>{if(!v.getAttribute('viewBox'))v.setAttribute('viewBox',`0 0 ${v.getAttribute('width')} ${v.getAttribute('height')}`)});
+  const titleOf=s=>s.dataset.title||(s.querySelector('h1,h2')||{}).textContent||'Slide';
+  slides.forEach((s,i)=>{const a=document.createElement('a');a.href='#'+(i+1);a.innerHTML=`<span>${i+1}</span>${titleOf(s).trim()}`;a.onclick=e=>{e.preventDefault();go(i);toc.classList.remove('open')};toc.appendChild(a)});
+  const steps=s=>[...s.querySelectorAll('.step')];
+  function go(i,showAll){
+    i=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('past',k<i)});
+    const st=steps(slides[i]);st.forEach(e=>e.classList.toggle('on',!!showAll));
+    cur=i;history.replaceState(null,'','#'+(i+1));
+    num.textContent=`${i+1} / ${slides.length}`;ttl.textContent=titleOf(slides[i]);
+    prog.style.width=((i+1)/slides.length*100)+'%';
+    [...toc.children].forEach((a,k)=>a.classList.toggle('cur',k===i));
+    const id=slides[i].id; if(id&&Hooks[id]) try{Hooks[id](slides[i])}catch(e){console.error(e)}
+  }
+  function next(){const h=steps(slides[cur]).filter(e=>!e.classList.contains('on'));if(h.length){h[0].classList.add('on');h[0].scrollIntoView&&0;return}go(cur+1)}
+  function prev(){const on=steps(slides[cur]).filter(e=>e.classList.contains('on'));if(on.length){on[on.length-1].classList.remove('on');return}go(cur-1,true)}
+  window.Deck={go,next,prev,revealAll:()=>steps(slides[cur]).forEach(e=>e.classList.add('on'))};
+  addEventListener('keydown',e=>{
+    const t=e.target.tagName; if(t==='INPUT'||t==='SELECT'||t==='TEXTAREA') return;
+    if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();next()}
+    else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();prev()}
+    else if(e.key==='Home')go(0);else if(e.key==='End')go(slides.length-1);
+    else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+    else if(e.key==='m'||e.key==='M'||e.key==='o'||e.key==='O')toc.classList.toggle('open');
+    else if(e.key==='a'||e.key==='A')Deck.revealAll();
+  });
+  let tx=null;addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)(d<0?next:prev)();tx=null});
+  document.getElementById('bPrev').onclick=prev;document.getElementById('bNext').onclick=next;
+  document.getElementById('bAll').onclick=()=>Deck.revealAll();
+  document.getElementById('bToc').onclick=()=>toc.classList.toggle('open');
+  document.getElementById('bFs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+  let idle;addEventListener('mousemove',()=>{bar.classList.remove('hide');clearTimeout(idle);idle=setTimeout(()=>bar.classList.add('hide'),3000)});
+  const start=parseInt(location.hash.slice(1))||1;
+  window.addEventListener('load',()=>go(start-1));
+})();
+
+/* ---------- small SVG helpers used by the interactive figures ---------- */
+const SVGNS='http://www.w3.org/2000/svg';
+function el(tag,attrs,parent){const e=document.createElementNS(SVGNS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e}
+function txt(parent,x,y,s,attrs){const t=el('text',Object.assign({x,y,'font-size':18,fill:'#1a2038'},attrs||{}),parent);t.textContent=s;return t}
+function fmt(v,d){d=d===undefined?0:d;return Number(v).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})}
+function money(v,d){return (v<0?'−$':'$')+fmt(Math.abs(v),d||0)}
+/* Plot: maps data coords to an SVG box and draws axes */
+function Plot(svg,o){
+  const W=+svg.getAttribute('width')||o.W, H=+svg.getAttribute('height')||o.H;
+  const p=Object.assign({l:80,r:20,t:20,b:56},o.pad||{});
+  const X=v=>p.l+(v-o.x0)/(o.x1-o.x0)*(W-p.l-p.r), Y=v=>H-p.b-(v-o.y0)/(o.y1-o.y0)*(H-p.t-p.b);
+  svg.innerHTML='';
+  const g=el('g',{},svg);
+  (o.yt||[]).forEach(v=>{el('line',{x1:p.l,x2:W-p.r,y1:Y(v),y2:Y(v),stroke:'#ebe7dc'},g);txt(g,p.l-10,Y(v)+6,o.yf?o.yf(v):v,{'text-anchor':'end','font-size':16,fill:'#5b6280'})});
+  (o.xt||[]).forEach(v=>{txt(g,X(v),H-p.b+24,o.xf?o.xf(v):v,{'text-anchor':'middle','font-size':16,fill:'#5b6280'})});
+  el('line',{x1:p.l,x2:W-p.r,y1:Y(o.y0),y2:Y(o.y0),stroke:'#1a2038','stroke-width':2},g);
+  el('line',{x1:p.l,x2:p.l,y1:p.t,y2:H-p.b,stroke:'#1a2038','stroke-width':2},g);
+  if(o.xl)txt(g,(p.l+W-p.r)/2,H-8,o.xl,{'text-anchor':'middle','font-size':17,fill:'#5b6280'});
+  if(o.yl){const t=txt(g,18,(p.t+H-p.b)/2,o.yl,{'text-anchor':'middle','font-size':17,fill:'#5b6280'});t.setAttribute('transform',`rotate(-90 18 ${(p.t+H-p.b)/2})`)}
+  return {X,Y,g,W,H,p,
+    path(pts,a){return el('path',Object.assign({d:'M'+pts.map(q=>X(q[0])+','+Y(q[1])).join('L'),fill:'none','stroke-width':3.5,'stroke-linejoin':'round'},a),g)},
+    dot(x,y,a){return el('circle',Object.assign({cx:X(x),cy:Y(y),r:7},a),g)},
+    text(x,y,s,a){return txt(g,X(x),Y(y),s,a)}};
+}
+/* draw-on animation for a path */
+function drawOn(path,ms){const L=path.getTotalLength();path.style.strokeDasharray=L;path.style.strokeDashoffset=L;path.getBoundingClientRect();path.style.transition=`stroke-dashoffset ${ms||1200}ms ease`;path.style.strokeDashoffset=0}
+function bindRange(id,cb,fmtf){const r=document.getElementById(id),o=document.getElementById(id+'_o');const f=()=>{if(o)o.textContent=fmtf?fmtf(+r.value):r.value;cb()};r.addEventListener('input',f);return r}
+</script>
+
+<script>
+/* Average vs marginal */
+Hooks.avgmarg=function(){
+  const draw=()=>{const fc=+am_fc.value,vc=+am_vc.value,x=+am_x.value;
+    am_tc.textContent=money(fc+vc*x);am_ac.textContent=money((fc+vc*x)/x,2);am_mc.textContent=money(vc,2);
+    const P=Plot(am_svg,{x0:0,x1:40,y0:0,y1:100,xt:[0,10,20,30,40],yt:[0,20,40,60,80,100],yf:v=>'$'+v,xl:'Units produced, x',yl:'Cost per unit'});
+    const pts=[];for(let k=1;k<=40;k+=.25)pts.push([k,Math.min(100,(fc+vc*k)/k)]);
+    P.path(pts,{stroke:'#c2413a'});P.path([[0,vc],[40,vc]],{stroke:'#1d7f8c','stroke-dasharray':'8 6'});
+    P.dot(x,Math.min(100,(fc+vc*x)/x),{fill:'#c2413a'});P.text(30,vc+5,'Marginal = VC',{fill:'#1d7f8c','font-size':17});
+    P.text(6,95,'Average = TC / x',{fill:'#c2413a','font-size':17});};
+  ['am_fc','am_vc','am_x'].forEach(id=>bindRange(id,draw,id=='am_x'?v=>v:v=>money(v)));
+  am_fc_o.textContent=money(+am_fc.value);am_vc_o.textContent=money(+am_vc.value);am_x_o.textContent=am_x.value;draw();
+};
+/* Bottom-up / top-down */
+const BUTD={play(mode){const s=butd_svg;s.innerHTML='';
+  const items=['Equipment & capital recovery','Direct materials','Direct labour','Maintenance & operations','Indirect costs','Profit'];
+  const cols=['#2c3d7e','#3f57a6','#5d76c2','#1d7f8c','#7a8fbf','#b8964a'];const h=[70,62,58,52,48,54];
+  let y=430;const X=mode==='bu'?60:60;
+  txt(s,360,30,mode==='bu'?'BOTTOM-UP: cost elements → required price':'TOP-DOWN: competitive price → allowed costs',{'text-anchor':'middle','font-size':21,'font-weight':700,fill:'#1f2a5a'});
+  const blocks=[];items.forEach((it,i)=>{y-=h[i];const g=el('g',{opacity:0},s);el('rect',{x:120,y,width:300,height:h[i]-4,rx:8,fill:cols[i]},g);txt(g,270,y+h[i]/2+5,it,{'text-anchor':'middle',fill:'#fff','font-size':18});blocks.push({g,y})});
+  const top=y;
+  const arrow=el('g',{opacity:0},s);el('line',{x1:470,y1:430,x2:470,y2:top,stroke:'#c2413a','stroke-width':4,'marker-end':'url(#ah)'},arrow);
+  const defs=el('defs',{},s);const m=el('marker',{id:'ah',markerWidth:10,markerHeight:10,refX:5,refY:5,orient:'auto'},defs);el('path',{d:'M0,0 L10,5 L0,10 z',fill:'#c2413a'},m);
+  const lab=el('g',{opacity:0},s);
+  if(mode==='bu'){txt(lab,490,top+10,'Required price',{'font-size':22,'font-weight':700,fill:'#c2413a'});txt(lab,490,top+36,'(output)',{'font-size':18,fill:'#5b6280'});
+    blocks.forEach((b,i)=>setTimeout(()=>{b.g.style.transition='opacity .4s';b.g.setAttribute('opacity',1)},250+i*420));
+    setTimeout(()=>{arrow.style.transition=lab.style.transition='opacity .5s';arrow.setAttribute('opacity',1);lab.setAttribute('opacity',1)},250+items.length*420);
+  }else{arrow.querySelector('line').setAttribute('y1',top);arrow.querySelector('line').setAttribute('y2',430);
+    txt(lab,490,top+10,'Competitive price',{'font-size':22,'font-weight':700,fill:'#c2413a'});txt(lab,490,top+36,'(input)',{'font-size':18,fill:'#5b6280'});txt(lab,490,top+h[5]+16,'− desired profit = target cost',{'font-size':18,fill:'#9a7a2f'});
+    lab.setAttribute('opacity',1);setTimeout(()=>{arrow.style.transition='opacity .5s';arrow.setAttribute('opacity',1)},200);
+    [...blocks].reverse().forEach((b,i)=>setTimeout(()=>{b.g.style.transition='opacity .4s';b.g.setAttribute('opacity',1)},500+i*420));
+    setTimeout(()=>txt(s,490,410,'Allowed cost per element (output)',{'font-size':18,fill:'#1d7f8c','font-weight':700}),500+items.length*420);
+  }}};
+Hooks.bu_td=()=>BUTD.play('bu');
+/* Breakeven */
+Hooks.dk_be=function(){
+  const draw=()=>{const p=+be_p.value,f=+be_f.value,v=+be_v.value,n=+be_n.value;
+    const P=Plot(be_svg,{x0:0,x1:30,y0:0,y1:1400,xt:[0,5,10,15,20,25,30],yt:[0,200,400,600,800,1000,1200,1400],yf:v=>'$'+v,xl:'Customers, x',yl:'Dollars'});
+    const q=p>v?f/(p-v):Infinity;
+    if(q<30){const poly=[[q,f+v*q],[30,f+v*30],[30,Math.min(1400,p*30)]];el('polygon',{points:poly.map(a=>P.X(a[0])+','+P.Y(a[1])).join(' '),fill:'rgba(35,134,95,.16)'},P.g);
+      el('polygon',{points:[[0,0],[0,f],[q,f+v*q]].map(a=>P.X(a[0])+','+P.Y(a[1])).join(' '),fill:'rgba(194,65,58,.14)'},P.g);
+      P.text(Math.max(1,q/3),f*.7,'Loss',{fill:'#c2413a','font-size':18,'font-weight':700});P.text(Math.min(27,q+(30-q)*.6),(f+v*30+Math.min(1400,p*30))/2,'Profit',{fill:'#23865f','font-size':18,'font-weight':700});}
+    P.path([[0,f],[30,f]],{stroke:'#9aa3c7','stroke-dasharray':'6 6','stroke-width':2});P.text(25,f+30,'Fixed cost',{fill:'#5b6280','font-size':15});
+    const tc=P.path([[0,f],[30,f+v*30]],{stroke:'#1f2a5a'});const rv=P.path([[0,0],[30,p*30]].map(a=>[a[0],Math.min(1400,a[1])]),{stroke:'#b8964a'});
+    P.text(2,Math.min(1350,p*30)-40,'Revenue = '+p+'x',{fill:'#9a7a2f','font-size':17,'font-weight':700});P.text(2,f+v*30-60,'TC = '+f+' + '+v+'x',{fill:'#1f2a5a','font-size':17,'font-weight':700});
+    if(q<=30){P.dot(q,f+v*q,{fill:'#c2413a'});el('line',{x1:P.X(q),x2:P.X(q),y1:P.Y(f+v*q),y2:P.Y(0),stroke:'#c2413a','stroke-dasharray':'4 4'},P.g)}
+    el('line',{x1:P.X(n),x2:P.X(n),y1:P.Y(0),y2:P.Y(1400),stroke:'#1d7f8c','stroke-width':2},P.g);P.text(n+.3,1320,'N',{fill:'#1d7f8c','font-weight':700});
+    be_q.textContent=q===Infinity?'never':fmt(q,1)+' people';const pr=p*n-f-v*n;be_pr.textContent=money(pr);be_pr.style.color=pr<0?'#c2413a':'#23865f';};
+  bindRange('be_p',draw,v=>money(v));bindRange('be_f',draw,v=>money(v));bindRange('be_v',draw,v=>money(v,1));bindRange('be_n',draw);
+  be_p_o.textContent=money(+be_p.value);be_f_o.textContent=money(+be_f.value);be_v_o.textContent=money(+be_v.value,1);be_n_o.textContent=be_n.value;draw();
+};
+/* Life cycle */
+Hooks.lcc=function(){
+  const s=lcc_svg;s.innerHTML='';const ph=['Needs assessment & justification','Conceptual / preliminary design','Detailed design','Production or construction','Operational use','Decline & retirement'];
+  const cols=['#2c3d7e','#3f57a6','#5d76c2','#1d7f8c','#23865f','#b8964a'];const w=170,x0=80;
+  ph.forEach((p,i)=>{const g=el('g',{opacity:0},s);el('rect',{x:x0+i*(w+6),y:318,width:w,height:72,rx:10,fill:cols[i]},g);
+    const words=p.split(' ');let l1='',l2='';words.forEach(wd=>{(l1+wd).length<18&&!l2?l1+=wd+' ':l2+=wd+' '});
+    txt(g,x0+i*(w+6)+w/2,348,l1.trim(),{'text-anchor':'middle',fill:'#fff','font-size':16});txt(g,x0+i*(w+6)+w/2,370,l2.trim(),{'text-anchor':'middle',fill:'#fff','font-size':16});
+    setTimeout(()=>{g.style.transition='opacity .4s';g.setAttribute('opacity',1)},i*220)});
+  el('line',{x1:x0,y1:300,x2:x0+6*(w+6),y2:300,stroke:'#1a2038','stroke-width':2},s);el('line',{x1:x0,y1:20,x2:x0,y2:300,stroke:'#1a2038','stroke-width':2},s);
+  txt(s,x0-10,30,'100%',{'text-anchor':'end','font-size':15,fill:'#5b6280'});txt(s,x0-10,300,'0',{'text-anchor':'end','font-size':15,fill:'#5b6280'});
+  const X=t=>x0+t*6*(w+6),Y=v=>300-v*270;
+  const com=[],inc=[];for(let t=0;t<=1.0001;t+=.01){com.push([X(t),Y(1-Math.exp(-7*t))*1]);inc.push([X(t),Y(1/(1+Math.exp(-11*(t-.62))))])}
+  const p1=el('path',{d:'M'+com.join('L'),fill:'none',stroke:'#c2413a','stroke-width':4},s);const p2=el('path',{d:'M'+inc.join('L'),fill:'none',stroke:'#1f2a5a','stroke-width':4,'stroke-dasharray':'0'},s);
+  drawOn(p1,1800);setTimeout(()=>drawOn(p2,1800),900);
+  setTimeout(()=>{txt(s,X(.36),Y(.98)-6,'Cost committed (locked in by design decisions)',{fill:'#c2413a','font-size':18,'font-weight':700});txt(s,X(.70),Y(.55),'Cost actually incurred',{fill:'#1f2a5a','font-size':18,'font-weight':700})},2200);
+  el('rect',{x:X(0),y:20,width:X(.5)-X(0),height:280,fill:'rgba(184,150,74,.08)'},s);
+};
+/* Accuracy */
+const ACC={show(k){const r=[[-30,60,'Rough'],[-15,20,'Semi-detailed'],[-3,5,'Detailed']][k];const s=acc_band;s.innerHTML='';
+  const X=v=>40+(v+40)/110*360;el('line',{x1:X(-40),x2:X(70),y1:60,y2:60,stroke:'#ccc','stroke-width':2},s);
+  const b=el('rect',{x:X(0),y:42,width:0,height:36,rx:8,fill:['#c2413a','#d99a1e','#23865f'][k]},s);b.style.transition='all .8s';
+  setTimeout(()=>{b.setAttribute('x',X(r[0]));b.setAttribute('width',X(r[1])-X(r[0]))},30);
+  el('line',{x1:X(0),x2:X(0),y1:30,y2:90,stroke:'#1f2a5a','stroke-width':3},s);
+  txt(s,X(r[0]),110,'$'+fmt(1e6*(1+r[0]/100)),{'text-anchor':'middle','font-size':16});txt(s,X(r[1]),110,'$'+fmt(1e6*(1+r[1]/100)),{'text-anchor':'middle','font-size':16});
+  txt(s,X(0),22,r[2]+' estimate of $1,000,000',{'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#1f2a5a'});}};
+Hooks.acc=function(){
+  const P=Plot(acc_svg,{x0:0,x1:5,y0:0,y1:32,xt:[],yt:[5,10,15,20,25,30],yf:v=>'±'+v+'%',xl:'Time spent on the estimate →',yl:'Accuracy of estimate'});
+  const lab=['10 min','1 hour','1 day','1 week','3 weeks'];lab.forEach((l,i)=>P.text(.3+i*1.1,-2.2,l,{'text-anchor':'middle','font-size':15,fill:'#5b6280'}));
+  const pts=[];for(let t=.15;t<=4.8;t+=.05)pts.push([t,4+27*Math.exp(-0.9*t)]);const c=P.path(pts,{stroke:'#1d7f8c'});drawOn(c,1600);
+  [['Scoping / feasibility',.3],['Order-of-magnitude',.9],['Partially designed',1.8],['Design 60–100% complete',3],['Detailed estimate',4.5]].forEach((a,i)=>setTimeout(()=>{const y=4+27*Math.exp(-0.9*a[1]);P.dot(a[1],y,{fill:'#b8964a'});P.text(a[1]+.12,y+1.3,a[0],{'font-size':17,fill:'#1f2a5a','font-weight':600})},400+i*350));
+  ACC.show(0);
+};
+/* Unit calc */
+Hooks.unit=function(){const d=()=>{const u=+un_u.value,n=+un_n.value;un_ct.textContent=money(u*n);const s=un_svg;s.innerHTML='';
+  const cells=Math.round(n/100);for(let i=0;i<50;i++){el('rect',{x:10+(i%25)*16,y:10+Math.floor(i/25)*16,width:13,height:13,rx:2,fill:i<cells/1?'#2c3d7e':'#e6e3da'},s)}
+  txt(s,10,70,'each square = 100 ft²  →  '+cells+' squares × $'+fmt(u*100)+' = '+money(u*n),{'font-size':16,fill:'#5b6280'});};
+  bindRange('un_u',d,v=>'$'+v);bindRange('un_n',d,v=>fmt(v));un_u_o.textContent='$'+un_u.value;un_n_o.textContent=fmt(+un_n.value);d();};
+/* Cost index */
+const IDX={y:[1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010],
+  v:[[381.1,381.8,386.5,389.5,390.6,394.1,394.3,395.6,401.7,444.2,468.2,499.6,525.4,575.4,521.9,555.3],
+     [5471,5620,5826,5920,6059,6221,6343,6538,6694,7115,7446,7751,7967,8310,8570,8837],
+     [1027.5,1039.2,1056.8,1061.9,1068.3,1089.0,1093.9,1104.2,1123.6,1178.5,1244.5,1302.3,1373.3,1449.3,1468.6,1461.3]]};
+Hooks.idx=function(){const d=()=>{const t=+ix_t.value,a=+ix_a.value,b=+ix_b.value,c=+ix_c.value;const v=IDX.v[t];const I0=v[a-1995],It=v[b-1995];
+  ix_eq.innerHTML=`C<sub>t</sub> = ${money(c)} × ${It}/${I0}<br>= <b style="color:#c2413a">${money(c*It/I0)}</b>`;
+  const mn=Math.min(...v)*.95,mx=Math.max(...v)*1.03;const P=Plot(ix_svg,{x0:1995,x1:2010,y0:mn,y1:mx,xt:[1995,1998,2001,2004,2007,2010],yt:[mn,(mn+mx)/2,mx].map(Math.round),xl:'Year',yl:['CE','ENR','M&S'][t]+' index'});
+  const p=P.path(IDX.y.map((y,i)=>[y,v[i]]),{stroke:'#1f2a5a'});P.dot(a,I0,{fill:'#1d7f8c'});P.dot(b,It,{fill:'#c2413a'});P.text(a,I0+(mx-mn)*.05,'I₀='+I0,{'font-size':16,fill:'#1d7f8c','text-anchor':'middle'});P.text(b,It+(mx-mn)*.05,'Iₜ='+It,{'font-size':16,fill:'#c2413a','text-anchor':'middle'});};
+  ix_t.onchange=d;bindRange('ix_a',d);bindRange('ix_b',d);bindRange('ix_c',d,v=>money(v));ix_a_o.textContent=ix_a.value;ix_b_o.textContent=ix_b.value;ix_c_o.textContent=money(+ix_c.value);d();};
+/* Segmenting */
+Hooks.seg=function(){const s=seg_svg;s.innerHTML='';const parts=[['Chassis',22.45,'#2c3d7e'],['Drive train',72.70,'#1d7f8c'],['Controls',52.70,'#5d76c2'],['Cutting system',25.60,'#b8964a']];
+  let x=40;const sc=3.6;parts.forEach((p,i)=>{const g=el('g',{},s);const y0=60+i*80;const r=el('rect',{x:40,y:y0,width:p[1]*sc,height:56,rx:8,fill:p[2]},g);
+    const t=txt(g,48+p[1]*sc,y0+36,p[0]+'  $'+p[1].toFixed(2),{'font-size':19,'font-weight':600});
+    const tx=x;r.style.transition='all .9s ease';t.style.transition='opacity .4s';
+    setTimeout(()=>{r.setAttribute('x',tx);r.setAttribute('y',400);t.style.opacity=0},1400+i*500);
+    setTimeout(()=>{txt(s,tx+p[1]*sc/2,392,'$'+p[1].toFixed(2),{'text-anchor':'middle','font-size':16,fill:p[2],'font-weight':700})},2300+i*500);x+=p[1]*sc;});
+  setTimeout(()=>txt(s,40,470,'Total unit material cost = $173.45',{'font-size':24,'font-weight':700,fill:'#c2413a'}),3800);
+  txt(s,40,30,'Estimate each subsystem…',{'font-size':20,fill:'#5b6280'});setTimeout(()=>txt(s,40,370,'…then aggregate:',{'font-size':20,fill:'#5b6280'}),1300);};
+/* Power sizing */
+Hooks.pws=function(){const d=()=>{const x=+pw_x.value,q=+pw_q.value;const c2=100000*Math.pow(q,x);pw_c2.textContent=money(c2);pw_cu.textContent=money(c2/q)+' /Q₁';
+  const P=Plot(pw_svg,{x0:0,x1:5,y0:0,y1:900,xt:[0,1,2,3,4,5],yt:[0,300,600,900],yf:v=>'$'+v+'k',xl:'Capacity ratio Q₂/Q₁',yl:'Cost C₂ (thousand $)'});
+  P.path([[0,0],[5,500]],{stroke:'#9aa3c7','stroke-dasharray':'8 6','stroke-width':2});P.text(4.1,470,'x = 1 (linear)',{'font-size':16,fill:'#5b6280'});
+  const pts=[];for(let k=.02;k<=5;k+=.04)pts.push([k,Math.min(900,100*Math.pow(k,x))]);P.path(pts,{stroke:x<1?'#23865f':x>1?'#c2413a':'#1f2a5a'});
+  P.dot(q,Math.min(900,c2/1000),{fill:'#b8964a'});P.text(.2,850,x<.99?'Economies of scale':x>1.01?'Diseconomies of scale':'Linear',{'font-size':22,'font-weight':700,fill:x<1?'#23865f':x>1?'#c2413a':'#1f2a5a'});};
+  bindRange('pw_x',d,v=>v.toFixed(2));bindRange('pw_q',d,v=>v.toFixed(2));pw_x_o.textContent=(+pw_x.value).toFixed(2);pw_q_o.textContent=(+pw_q.value).toFixed(2);d();};
+/* ABC */
+Hooks.abc=function(){const d=()=>{const a=+ab_a.value,b=+ab_b.value,c=+ab_c.value,T=a+b+c;const r=T?60000/T:0;ab_r.textContent=T?money(r,2)+' / inspection':'—';
+  const s=ab_svg;s.innerHTML='';[['A',a,'#2c3d7e'],['B',b,'#1d7f8c'],['C',c,'#b8964a']].forEach((p,i)=>{const w=T?p[1]/T*400:0;el('rect',{x:60,y:12+i*52,width:w,height:40,rx:6,fill:p[2]},s);
+    txt(s,20,38+i*52,p[0],{'font-size':20,'font-weight':700});txt(s,68+w,38+i*52,money(p[1]*r),{'font-size':18})});};
+  ['ab_a','ab_b','ab_c'].forEach(id=>{bindRange(id,d);document.getElementById(id+'_o').textContent=document.getElementById(id).value});d();};
+</script>
+
+</body></html>
